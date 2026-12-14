@@ -229,11 +229,11 @@ function generateTopicResourceHTML(key, chapter, ti, topicStr, topicIndex) {
 
 function renderResourceSection(r) {
     if (r.type === 'text') {
-        const pdfBtn = r.pdfUrl
-            ? `<a href="${r.pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">📖 Download/Open Textbook PDF</a>`
-            : '';
-        // For Textbook resource: show topic-wise content + PDF link
+        // For Textbook resource: show topic-wise content + PDF link (opens in internal viewer)
         if (r.cls === 'res-textbook') {
+            const pdfBtn = r.pdfUrl
+                ? `<button class="pdf-download-btn" onclick="openPdfViewer('${r.pdfUrl}', '${r.title.replace(/'/g, "\\'")}')">📖 View Textbook PDF (in website)</button>`
+                : '';
             return `
                 <div class="resource-section ${r.cls}">
                     <h5 class="res-title">${r.icon} ${r.title}</h5>
@@ -243,6 +243,9 @@ function renderResourceSection(r) {
             `;
         }
         // For other text resources (e.g., Test): show content + optional PDF
+        const pdfBtn = r.pdfUrl
+            ? `<a href="${r.pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">📖 Download/Open Textbook PDF</a>`
+            : '';
         return `
             <div class="resource-section ${r.cls}">
                 <h5 class="res-title">${r.icon} ${r.title}</h5>
@@ -360,7 +363,37 @@ function closeModal(id) {
     }
 }
 
-// Close modals on Escape
+// ===== PDF Viewer (opens PDFs within the website) =====
+function openPdfViewer(pdfUrl, title) {
+    const modal = document.getElementById('pdfViewerModal');
+    const frame = document.getElementById('pdfViewerFrame');
+    const titleEl = document.getElementById('pdfViewerTitle');
+    const downloadEl = document.getElementById('pdfViewerDownload');
+    const fallbackEl = document.getElementById('pdfViewerFallback');
+    if (!modal || !frame) return;
+
+    // Set title and links
+    if (titleEl) titleEl.textContent = '📖 ' + (title || 'Textbook PDF');
+    if (downloadEl) downloadEl.href = pdfUrl;
+    if (fallbackEl) fallbackEl.href = pdfUrl;
+
+    // Load PDF in iframe (opens within the website)
+    frame.src = pdfUrl;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePdfViewer() {
+    const modal = document.getElementById('pdfViewerModal');
+    const frame = document.getElementById('pdfViewerFrame');
+    if (frame) frame.src = ''; // stop loading
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+// Close modals on Escape (existing handler closes all .modal.active including pdfViewerModal)
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         document.querySelectorAll('.modal.active').forEach(m => {
