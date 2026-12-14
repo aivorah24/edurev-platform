@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== Render Class Cards =====
 function initClassCards() {
-    ['cbse', 'icse', 'state'].forEach(board => {
+    ['cbse', 'icse', 'state', 'olympiad', 'ib'].forEach(board => {
         const container = document.getElementById(board + 'Classes');
         if (!container) return;
         container.innerHTML = classData[board].map(c => `
