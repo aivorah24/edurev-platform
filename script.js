@@ -167,12 +167,12 @@ function showSubjectSyllabus(key) {
             const subject = fullSyllabus[key];
             const chapter = subject.chapters[chNo - 1];
             const topicStr = (chapter.topics[ti] || (typeof chapter.topics[ti] === 'string' ? chapter.topics[ti] : chapter.topics[ti].topic));
+            const thisToggle = tip.querySelector('.topic-toggle');
 
-            // Toggle
-            if (resArea.dataset.open === '1') {
+            // If THIS topic is already open (toggle shows −), close it
+            if (thisToggle && thisToggle.textContent === '−') {
                 resArea.style.display = 'none';
-                resArea.dataset.open = '0';
-                tip.querySelector('.topic-toggle').textContent = '+';
+                thisToggle.textContent = '+';
                 return;
             }
 
@@ -185,14 +185,13 @@ function showSubjectSyllabus(key) {
                 if (chToggle) chToggle.textContent = '▲';
             }
 
-            // Collapse others in same chapter
-            resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; r.dataset.open = '0'; });
-            tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => t.textContent = '+');
+            // Collapse other topics in same chapter
+            resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; });
+            tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => { if (t !== thisToggle) t.textContent = '+'; });
 
             resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr, ti);
             resArea.style.display = 'block';
-            resArea.dataset.open = '1';
-            tip.querySelector('.topic-toggle').textContent = '−';
+            thisToggle.textContent = '−';
 
             // Attach quiz handlers
             resArea.querySelectorAll('.quiz-q').forEach(qq => {
