@@ -441,7 +441,64 @@ const TEXTBOOK_PDFS = {
   }
 };
 
+// ===== Chapter-wise PDF Database =====
+// Real chapter-specific PDF links (jagranjosh.com) for ICSE Class 10 PCMB.
+// Key: "{subjectKey}_ch{chapterNo}" → { title, pdfUrl }
+const CHAPTER_PDFS = {
+  // ==================== ICSE MATH CLASS 10 (Selina) ====================
+  icseMathClass10_ch1: { title: "Ch 1: Compound Interest", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-2-banking--recurring-deposit-account-.pdf" },
+  icseMathClass10_ch2: { title: "Ch 2: Banking (Recurring Deposit)", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-2-banking--recurring-deposit-account-.pdf" },
+  icseMathClass10_ch3: { title: "Ch 3: Shares and Dividend", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-3-shares-and-dividend.pdf" },
+  icseMathClass10_ch4: { title: "Ch 4: Linear Inequations", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-4-linear-inequations--in-one-variable-.pdf" },
+  icseMathClass10_ch5: { title: "Ch 5: Quadratic Equations", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-5-quadratic-equations.pdf" },
+  icseMathClass10_ch6: { title: "Ch 6: Arithmetic Progression", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-10-arithmetics-progression.pdf" },
+  icseMathClass10_ch7: { title: "Ch 7: Matrices", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-9-matrices.pdf" },
+  icseMathClass10_ch8: { title: "Ch 8: Reflection", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-12-reflection.pdf" },
+  icseMathClass10_ch9: { title: "Ch 9: Ratio and Proportion", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-7-ration-and-proportion--including-properties-and-uses-.pdf" },
+  icseMathClass10_ch10: { title: "Ch 10: Remainder and Factor Theorems", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-8-reminder-and-factor-theorems.pdf" },
+  icseMathClass10_ch11: { title: "Ch 11: Section and Mid-Point Formula", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-13-section-and-mid-point-formula.pdf" },
+  icseMathClass10_ch12: { title: "Ch 12: Equation of a Line", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-14-equation-of-a-line.pdf" },
+  icseMathClass10_ch13: { title: "Ch 13: Similarity", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-15-similarity--with-applications-to-maps-and-models-.pdf" },
+  icseMathClass10_ch14: { title: "Ch 14: Theorems on Areas", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-16-loci.pdf" },
+  icseMathClass10_ch15: { title: "Ch 15: Circles", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-17-circles.pdf" },
+  icseMathClass10_ch16: { title: "Ch 16: Constructions", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-19-constructions--circles-.pdf" },
+  icseMathClass10_ch17: { title: "Ch 17: Mensuration - Solids", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-20-cylinder--cone-and-sphere--surface-area-and-volume-.pdf" },
+  icseMathClass10_ch18: { title: "Ch 18: Trigonometry", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-21-trigonometrical-identities.pdf" },
+  icseMathClass10_ch19: { title: "Ch 19: Statistics", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-24-measures-of-central-tendency--mean--median--quartiles-and-mode-.pdf" },
+  icseMathClass10_ch20: { title: "Ch 20: Probability", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-25-probability.pdf" },
+  icseMathClass10_ch21: { title: "Ch 21: GST", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=chapter-1-value-added-tax.pdf" },
+
+  // ==================== ICSE PHYSICS CLASS 10 (Selina) ====================
+  icsePhysicsClass10_ch1: { title: "Ch 1: Force", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-1-force.pdf" },
+  icsePhysicsClass10_ch2: { title: "Ch 2: Work, Energy and Power", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-2-work-energy-and-power.pdf" },
+  icsePhysicsClass10_ch3: { title: "Ch 3: Machines", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-3-machines.pdf" },
+  icsePhysicsClass10_ch4: { title: "Ch 4: Refraction of Light at Plane Surfaces", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-4-refraction-of-light-at-plane-surfaces.pdf" },
+  icsePhysicsClass10_ch5: { title: "Ch 5: Refraction Through A Lens", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-5-refraction-through-a-lens.pdf" },
+  icsePhysicsClass10_ch6: { title: "Ch 6: Spectrum", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-6-spectrum.pdf" },
+  icsePhysicsClass10_ch7: { title: "Ch 7: Sound", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-7-sound.pdf" },
+  icsePhysicsClass10_ch8: { title: "Ch 8: Current Electricity", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-8-current-electricity.pdf" },
+  icsePhysicsClass10_ch9: { title: "Ch 9: Household Circuits", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-9-household-circuits.pdf" },
+  icsePhysicsClass10_ch10: { title: "Ch 10: Electro Magnetism", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-10-electro-magnetism.pdf" },
+  icsePhysicsClass10_ch11: { title: "Ch 11: Calorimetry", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-11-calorimetry.pdf" },
+  icsePhysicsClass10_ch12: { title: "Ch 12: Radioactivity", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-physics-chapter-12-radioactivity.pdf" },
+
+  // ==================== ICSE CHEMISTRY CLASS 10 (Selina) ====================
+  icseChemistryClass10_ch1: { title: "Ch 1: Periodic Table & Properties", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-1-periodic-table-periodic-properties-and-variations-of-properties.pdf" },
+  icseChemistryClass10_ch2: { title: "Ch 2: Chemical Bonding", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-2-chemical-bonding.pdf" },
+  icseChemistryClass10_ch3: { title: "Ch 3: Acids, Bases and Salts", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-3-acids-bases-and-salts.pdf" },
+  icseChemistryClass10_ch4: { title: "Ch 4: Analytical Chemistry", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-4-analytical-chemistry.pdf" },
+  icseChemistryClass10_ch5: { title: "Ch 5: Mole Concept & Stoichiometry", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-5-mole-concept-and-stoichiometry.pdf" },
+  icseChemistryClass10_ch6: { title: "Ch 6: Electrolysis", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-6-electrolysis.pdf" },
+  icseChemistryClass10_ch7: { title: "Ch 7: Metallurgy", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-7-metallurgy.pdf" },
+  icseChemistryClass10_ch8: { title: "Ch 8: Hydrogen Chloride", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-8-study-of-compounds-hydrogen-chloride.pdf" },
+  icseChemistryClass10_ch9: { title: "Ch 9: Ammonia", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-9-study-of-compounds-ammonia.pdf" },
+  icseChemistryClass10_ch10: { title: "Ch 10: Nitric Acid", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-10-study-of-compounds-nitric-acid.pdf" },
+  icseChemistryClass10_ch11: { title: "Ch 11: Sulphuric Acid", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-11-sulphuric-acid.pdf" },
+  icseChemistryClass10_ch12: { title: "Ch 12: Organic Chemistry", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-12-organic-chemistry.pdf" },
+  icseChemistryClass10_ch13: { title: "Ch 13: Practical Work", pdfUrl: "https://www.jagranjosh.com/free-pdf-page?file=selina-class-10-chemistry-chapter-13-practical-work.pdf" }
+};
+
 // Export
 if (typeof module !== 'undefined') {
-  module.exports = { TEXTBOOK_PDFS };
+  module.exports = { TEXTBOOK_PDFS, CHAPTER_PDFS };
 }

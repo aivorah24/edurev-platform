@@ -362,17 +362,18 @@ function buildResources(topicStr, chapter, subjectKey) {
 
   // Check knowledge base first
   const kbKey = type + classNum;
+  const chNo = chapter.no || 0;
   if (KNOWLEDGE[kbKey] && KNOWLEDGE[kbKey][subjTitle]) {
     const kb = KNOWLEDGE[kbKey][subjTitle];
-    return buildFromKB(topic, chapter, kb, type, subjectKey);
+    return buildFromKB(topic, chapter, kb, type, subjectKey, chNo);
   }
 
   // Otherwise build smart topic-specific content
   return buildSmart(topic, chapter, subjectKey, type);
 }
 
-function buildFromKB(topic, chapter, kb, type, subjectKey) {
-  const pdf = getTextbookPdfUrl(subjectKey);
+function buildFromKB(topic, chapter, kb, type, subjectKey, chNo) {
+  const pdf = getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
   return {
     topic: topic,
     textbook: { title: `Textbook: ${chapter.title} — ${topic}`, content: kb.textbook, pdfUrl: pdf },
@@ -391,7 +392,8 @@ function buildSmart(topicStr, chapter, subjectKey, type) {
   const concepts = topicStr.split(',').map(s => s.trim()).filter(s => s.length > 0);
   const subjTitle = chapter.title;
   const topic = topicStr;
-  const pdfUrl = getTextbookPdfUrl(subjectKey);
+  const chNo = chapter.no || 0;
+  const pdfUrl = getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
 
   // Build textbook content from concepts
   const textbookContent = `**${subjTitle} — ${topic}**\n\n` +
@@ -508,9 +510,20 @@ function getBoard(key) {
 }
 
 function getTextbookPdfUrl(subjectKey) {
-  // Look up PDF URL from TEXTBOOK_PDFS database (loaded from textbook-pdfs.js)
+  // Look up subject-level PDF URL from TEXTBOOK_PDFS database (loaded from textbook-pdfs.js)
   if (typeof TEXTBOOK_PDFS !== 'undefined' && TEXTBOOK_PDFS[subjectKey]) {
     return TEXTBOOK_PDFS[subjectKey].pdfUrl || TEXTBOOK_PDFS[subjectKey].alt || null;
+  }
+  return null;
+}
+
+function getChapterPdfUrl(subjectKey, chNo) {
+  // Look up chapter-specific PDF URL from CHAPTER_PDFS database (loaded from textbook-pdfs.js)
+  if (typeof CHAPTER_PDFS !== 'undefined' && chNo > 0) {
+    const key = subjectKey + '_ch' + chNo;
+    if (CHAPTER_PDFS[key]) {
+      return CHAPTER_PDFS[key].pdfUrl || null;
+    }
   }
   return null;
 }
