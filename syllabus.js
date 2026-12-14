@@ -12,28 +12,31 @@ const classData = {
             { icon: "🤖", name: "Computer", key: "computer" }
         ]},
         { class: 2, name: "Class 2", subjects: [
-            { icon: "🔢", name: "Mathematics", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "math2" },
+            { icon: "🔤", name: "English", key: "english2" },
+            { icon: "📖", name: "Hindi", key: "hindi2" },
+            { icon: "🌱", name: "EVS", key: "evs2" }
         ]},
         { class: 3, name: "Class 3", subjects: [
-            { icon: "🔢", name: "Mathematics", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "math3" },
+            { icon: "🔤", name: "English", key: "english3" },
+            { icon: "📖", name: "Hindi", key: "hindi3" },
+            { icon: "🌱", name: "EVS", key: "evs3" },
+            { icon: "🔬", name: "Science", key: "science3" }
         ]},
         { class: 4, name: "Class 4", subjects: [
-            { icon: "🔢", name: "Mathematics", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "math4" },
+            { icon: "🔤", name: "English", key: "english4" },
+            { icon: "📖", name: "Hindi", key: "hindi4" },
+            { icon: "🌱", name: "EVS", key: "evs4" },
+            { icon: "🔬", name: "Science", key: "science4" }
         ]},
         { class: 5, name: "Class 5", subjects: [
-            { icon: "🔢", name: "Mathematics", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "math5" },
+            { icon: "🔤", name: "English", key: "english5" },
+            { icon: "📖", name: "Hindi", key: "hindi5" },
+            { icon: "🌱", name: "EVS", key: "evs5" },
+            { icon: "🔬", name: "Science", key: "science5" }
         ]},
         { class: 6, name: "Class 6", subjects: [
             { icon: "🔢", name: "Mathematics", key: "math6" },
@@ -89,69 +92,109 @@ const classData = {
     ],
     icse: [
         { class: 1, name: "Class 1", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass1" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass1" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass1" }
         ]},
         { class: 2, name: "Class 2", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass2" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass2" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass2" }
         ]},
         { class: 3, name: "Class 3", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass3" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass3" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass3" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass3" },
+            { icon: "🌱", name: "EVS", key: "icseEvsClass3" }
         ]},
         { class: 4, name: "Class 4", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass4" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass4" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass4" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass4" },
+            { icon: "🌱", name: "EVS", key: "icseEvsClass4" }
         ]},
         { class: 5, name: "Class 5", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass5" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass5" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass5" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass5" },
+            { icon: "🌱", name: "EVS", key: "icseEvsClass5" }
         ]},
         { class: 6, name: "Class 6", subjects: [
-            { icon: "🔢", name: "Math", key: "math6" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Studies", key: "social" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass6" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass6" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass6" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass6" },
+            { icon: "🔬", name: "Science", key: "icseScienceClass6" },
+            { icon: "🌍", name: "History & Civics", key: "icseHistCivClass6" },
+            { icon: "🌍", name: "Geography", key: "icseGeographyClass6" }
         ]},
         { class: 7, name: "Class 7", subjects: [
-            { icon: "🔢", name: "Math", key: "math7" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Studies", key: "social" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass7" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass7" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass7" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass7" },
+            { icon: "🔬", name: "Science", key: "icseScienceClass7" },
+            { icon: "🌍", name: "History & Civics", key: "icseHistCivClass7" },
+            { icon: "🌍", name: "Geography", key: "icseGeographyClass7" }
         ]},
         { class: 8, name: "Class 8", subjects: [
-            { icon: "🔢", name: "Math", key: "math8" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Hindi", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Studies", key: "social" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass8" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass8" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass8" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass8" },
+            { icon: "🔬", name: "Science", key: "icseScienceClass8" },
+            { icon: "🌍", name: "History & Civics", key: "icseHistCivClass8" },
+            { icon: "🌍", name: "Geography", key: "icseGeographyClass8" },
+            { icon: "🤖", name: "Computer Applications", key: "icseCompAppClass8" }
         ]},
         { class: 9, name: "Class 9", subjects: [
-            { icon: "🔬", name: "Physics", key: "physics" },
-            { icon: "🧪", name: "Chemistry", key: "chemistry" },
-            { icon: "🔢", name: "Math", key: "math9" },
-            { icon: "🔬", name: "Biology", key: "biology" },
-            { icon: "🌍", name: "Geography", key: "geography" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass9" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass9" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass9" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass9" },
+            { icon: "🔬", name: "Physics", key: "icsePhysicsClass9" },
+            { icon: "🧪", name: "Chemistry", key: "icseChemistryClass9" },
+            { icon: "🔬", name: "Biology", key: "icseBiologyClass9" },
+            { icon: "🌍", name: "History & Civics", key: "icseHistCivClass9" },
+            { icon: "🌍", name: "Geography", key: "icseGeographyClass9" },
+            { icon: "🤖", name: "Computer Applications", key: "icseCompAppClass9" }
         ]},
         { class: 10, name: "Class 10", subjects: [
-            { icon: "🔬", name: "Physics", key: "physics12" },
-            { icon: "🧪", name: "Chemistry", key: "chemistry12" },
-            { icon: "🔢", name: "Math", key: "math10" },
-            { icon: "🔬", name: "Biology", key: "biology12" },
-            { icon: "🌍", name: "Geography", key: "geography" }
+            { icon: "🔢", name: "Mathematics", key: "icseMathClass10" },
+            { icon: "🔤", name: "English Language", key: "icseEngLangClass10" },
+            { icon: "🔤", name: "English Literature", key: "icseEngLitClass10" },
+            { icon: "📖", name: "Hindi", key: "icseHindiClass10" },
+            { icon: "🔬", name: "Physics", key: "icsePhysicsClass10" },
+            { icon: "🧪", name: "Chemistry", key: "icseChemistryClass10" },
+            { icon: "🔬", name: "Biology", key: "icseBiologyClass10" },
+            { icon: "🌍", name: "History & Civics", key: "icseHistCivClass10" },
+            { icon: "🌍", name: "Geography", key: "icseGeographyClass10" },
+            { icon: "🤖", name: "Computer Applications", key: "icseCompAppClass10" }
+        ]},
+        { class: 11, name: "Class 11 (ISC)", subjects: [
+            { icon: "🔬", name: "Physics (ISC)", key: "iscPhysicsClass11" },
+            { icon: "🧪", name: "Chemistry (ISC)", key: "iscChemistryClass11" },
+            { icon: "🔢", name: "Mathematics (ISC)", key: "iscMathClass11" },
+            { icon: "🔬", name: "Biology (ISC)", key: "iscBiologyClass11" },
+            { icon: "🤖", name: "Computer Science (ISC)", key: "iscCompSciClass11" },
+            { icon: "📊", name: "Accountancy (ISC)", key: "iscAccountancyClass11" },
+            { icon: "📈", name: "Economics (ISC)", key: "iscEconomicsClass11" },
+            { icon: "💼", name: "Business Management (ISC)", key: "iscBizMgmtClass11" },
+            { icon: "🔤", name: "English (ISC)", key: "iscEnglishClass11" }
+        ]},
+        { class: 12, name: "Class 12 (ISC)", subjects: [
+            { icon: "🔬", name: "Physics (ISC)", key: "iscPhysicsClass12" },
+            { icon: "🧪", name: "Chemistry (ISC)", key: "iscChemistryClass12" },
+            { icon: "🔢", name: "Mathematics (ISC)", key: "iscMathClass12" },
+            { icon: "🔬", name: "Biology (ISC)", key: "iscBiologyClass12" },
+            { icon: "🤖", name: "Computer Science (ISC)", key: "iscCompSciClass12" },
+            { icon: "📊", name: "Accountancy (ISC)", key: "iscAccountancyClass12" },
+            { icon: "📈", name: "Economics (ISC)", key: "iscEconomicsClass12" },
+            { icon: "💼", name: "Business Management (ISC)", key: "iscBizMgmtClass12" },
+            { icon: "🔤", name: "English (ISC)", key: "iscEnglishClass12" }
         ]}
     ],
     state: [
@@ -162,49 +205,52 @@ const classData = {
             { icon: "🌱", name: "EVS", key: "evs" }
         ]},
         { class: 2, name: "Class 2", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Math", key: "math2" },
+            { icon: "🔤", name: "English", key: "english2" },
+            { icon: "📖", name: "Regional Lang", key: "hindi2" },
+            { icon: "🌱", name: "EVS", key: "evs2" }
         ]},
         { class: 3, name: "Class 3", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Math", key: "math3" },
+            { icon: "🔤", name: "English", key: "english3" },
+            { icon: "📖", name: "Regional Lang", key: "hindi3" },
+            { icon: "🌱", name: "EVS", key: "evs3" },
+            { icon: "🔬", name: "Science", key: "science3" }
         ]},
         { class: 4, name: "Class 4", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Math", key: "math4" },
+            { icon: "🔤", name: "English", key: "english4" },
+            { icon: "📖", name: "Regional Lang", key: "hindi4" },
+            { icon: "🌱", name: "EVS", key: "evs4" },
+            { icon: "🔬", name: "Science", key: "science4" }
         ]},
         { class: 5, name: "Class 5", subjects: [
-            { icon: "🔢", name: "Math", key: "math" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🌱", name: "EVS", key: "evs" }
+            { icon: "🔢", name: "Math", key: "math5" },
+            { icon: "🔤", name: "English", key: "english5" },
+            { icon: "📖", name: "Regional Lang", key: "hindi5" },
+            { icon: "🌱", name: "EVS", key: "evs5" },
+            { icon: "🔬", name: "Science", key: "science5" }
         ]},
         { class: 6, name: "Class 6", subjects: [
             { icon: "🔢", name: "Math", key: "math6" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Science", key: "social" }
+            { icon: "🔤", name: "English", key: "english6" },
+            { icon: "📖", name: "Regional Lang", key: "hindi6" },
+            { icon: "🔬", name: "Science", key: "science6" },
+            { icon: "🌍", name: "Social Science", key: "social6" }
         ]},
         { class: 7, name: "Class 7", subjects: [
             { icon: "🔢", name: "Math", key: "math7" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Science", key: "social" }
+            { icon: "🔤", name: "English", key: "english7" },
+            { icon: "📖", name: "Regional Lang", key: "hindi7" },
+            { icon: "🔬", name: "Science", key: "science7" },
+            { icon: "🌍", name: "Social Science", key: "social7" }
         ]},
         { class: 8, name: "Class 8", subjects: [
             { icon: "🔢", name: "Math", key: "math8" },
-            { icon: "🔤", name: "English", key: "english" },
-            { icon: "📖", name: "Regional Lang", key: "hindi" },
-            { icon: "🔬", name: "Science", key: "science" },
-            { icon: "🌍", name: "Social Science", key: "social" }
+            { icon: "🔤", name: "English", key: "english8" },
+            { icon: "📖", name: "Regional Lang", key: "hindi8" },
+            { icon: "🔬", name: "Science", key: "science8" },
+            { icon: "🌍", name: "Social Science", key: "social8" }
         ]},
         { class: 9, name: "Class 9", subjects: [
             { icon: "🔬", name: "Physics", key: "physics" },
@@ -217,6 +263,20 @@ const classData = {
             { icon: "🔬", name: "Physics", key: "physics12" },
             { icon: "🧪", name: "Chemistry", key: "chemistry12" },
             { icon: "🔢", name: "Math", key: "math10" },
+            { icon: "🔬", name: "Biology", key: "biology12" },
+            { icon: "🌍", name: "Social Science", key: "social10" }
+        ]},
+        { class: 11, name: "Class 11", subjects: [
+            { icon: "🔬", name: "Physics", key: "physics" },
+            { icon: "🧪", name: "Chemistry", key: "chemistry" },
+            { icon: "🔢", name: "Math", key: "math11" },
+            { icon: "🔬", name: "Biology", key: "biology" },
+            { icon: "🌍", name: "Social Science", key: "social9" }
+        ]},
+        { class: 12, name: "Class 12", subjects: [
+            { icon: "🔬", name: "Physics", key: "physics12" },
+            { icon: "🧪", name: "Chemistry", key: "chemistry12" },
+            { icon: "🔢", name: "Math", key: "math12" },
             { icon: "🔬", name: "Biology", key: "biology12" },
             { icon: "🌍", name: "Social Science", key: "social10" }
         ]}

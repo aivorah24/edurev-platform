@@ -97,13 +97,31 @@ function showSubjectSyllabus(key) {
         return;
     }
 
-    const chaptersHTML = subject.chapters.map(ch => `
-        <div class="chapter-item">
-            <span class="ch-no">${ch.no}</span>
-            <strong>${ch.title}</strong>
-            <div style="font-size:0.82rem;color:var(--text-light);margin-top:4px;padding-left:34px;">${ch.topics.join(' • ')}</div>
-        </div>
-    `).join('');
+    const chaptersHTML = subject.chapters.map(ch => {
+        // Normalize topics to array of strings
+        const topics = (ch.topics || []).map(t => (typeof t === 'string' ? t : (t.topic || t.title || '')));
+        const topicsHTML = topics.map((t, ti) => `
+            <div class="topic-item" data-key="${key}" data-ch="${ch.no}" data-ti="${ti}">
+                <span class="topic-dot">•</span>
+                <span class="topic-name">${t}</span>
+                <span class="topic-toggle">+</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="chapter-block">
+                <div class="chapter-header" data-ch="${ch.no}">
+                    <span class="ch-no">${ch.no}</span>
+                    <strong>${ch.title}</strong>
+                    <span class="ch-toggle">▼</span>
+                </div>
+                <div class="chapter-body" style="display:none;">
+                    <div class="topics-list">${topicsHTML}</div>
+                    <div class="topic-resources" id="res-${key}-${ch.no}"></div>
+                </div>
+            </div>
+        `;
+    }).join('');
 
     let grammarHTML = '';
     if (subject.grammarTopics && subject.grammarTopics.length > 0) {
@@ -118,10 +136,139 @@ function showSubjectSyllabus(key) {
     area.innerHTML = `
         <div class="syllabus-preview" style="border:2px solid var(--primary);">
             <h4 style="font-size:1.1rem;margin-bottom:12px;">📖 ${subject.title} Syllabus${subject.textbook ? ' (' + subject.textbook + ')' : ''}</h4>
+            <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:16px;">Click a chapter to expand, then click a topic to view its 7 learning resources.</p>
             ${chaptersHTML}
             ${grammarHTML}
         </div>
     `;
+
+    // Attach chapter expand handlers
+    area.querySelectorAll('.chapter-header').forEach(hdr => {
+        hdr.addEventListener('click', () => {
+            const body = hdr.nextElementSibling;
+            const toggle = hdr.querySelector('.ch-toggle');
+            if (body.style.display === 'none') {
+                body.style.display = 'block';
+                toggle.textContent = '▲';
+            } else {
+                body.style.display = 'none';
+                toggle.textContent = '▼';
+            }
+        });
+    });
+
+    // Attach topic expand handlers
+    area.querySelectorAll('.topic-item').forEach(tip => {
+        tip.addEventListener('click', () => {
+            const key = tip.getAttribute('data-key');
+            const chNo = tip.getAttribute('data-ch');
+            const ti = parseInt(tip.getAttribute('data-ti'));
+            const resArea = document.getElementById('res-' + key + '-' + chNo);
+            const subject = fullSyllabus[key];
+            const chapter = subject.chapters[chNo - 1];
+            const topicStr = (chapter.topics[ti] || (typeof chapter.topics[ti] === 'string' ? chapter.topics[ti] : chapter.topics[ti].topic));
+
+            // Toggle
+            if (resArea.dataset.open === '1') {
+                resArea.style.display = 'none';
+                resArea.dataset.open = '0';
+                tip.querySelector('.topic-toggle').textContent = '+';
+                return;
+            }
+
+            // Collapse others in same chapter
+            resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; r.dataset.open = '0'; });
+            tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => t.textContent = '+');
+
+            resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr);
+            resArea.style.display = 'block';
+            resArea.dataset.open = '1';
+            tip.querySelector('.topic-toggle').textContent = '−';
+
+            // Attach quiz handlers
+            resArea.querySelectorAll('.quiz-q').forEach(qq => {
+                const correctAns = parseInt(qq.getAttribute('data-ans'));
+                qq.querySelectorAll('.quiz-opt').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        const chosen = parseInt(opt.getAttribute('data-oi'));
+                        qq.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+                        if (chosen === correctAns) {
+                            opt.classList.add('correct');
+                        } else {
+                            opt.classList.add('wrong');
+                            qq.querySelector('.quiz-opt[data-oi="' + correctAns + '"]').classList.add('correct');
+                        }
+                        const ansDiv = qq.querySelector('.quiz-answer');
+                        if (ansDiv) ansDiv.style.display = 'block';
+                    });
+                });
+            });
+        });
+    });
+}
+
+// ===== Generate Topic Resource HTML =====
+function generateTopicResourceHTML(key, chapter, ti, topicStr) {
+    const resources = generateTopicResources(topicStr, chapter, key);
+    const resList = [
+        { icon: '📚', title: resources.textbook.title, type: 'text', content: resources.textbook.content, pdfUrl: resources.textbook.pdfUrl || null, cls: 'res-textbook' },
+        { icon: '✍️', title: resources.practiceQuestions.title, type: 'list', items: resources.practiceQuestions.questions, cls: 'res-practice' },
+        { icon: '✅', title: 'Practice Question Solutions', type: 'list', items: resources.practiceSolutions.solutions, cls: 'res-sol' },
+        { icon: '📝', title: resources.worksheet.title, type: 'list', items: resources.worksheet.questions, cls: 'res-worksheet' },
+        { icon: '🔑', title: 'Worksheet Solutions', type: 'list', items: resources.worksheetSolutions.solutions, cls: 'res-wsol' },
+        { icon: '🧠', title: resources.quiz.title, type: 'quiz', items: resources.quiz.questions, cls: 'res-quiz' },
+        { icon: '📄', title: resources.test.title, type: 'text', content: resources.test.content, cls: 'res-test' }
+    ];
+
+    return `
+        <div class="topic-resources-inner">
+            ${resList.map(r => renderResourceSection(r)).join('')}
+        </div>
+    `;
+}
+
+function renderResourceSection(r) {
+    if (r.type === 'text') {
+        const pdfBtn = r.pdfUrl
+            ? `<a href="${r.pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">📖 Download/Open Textbook PDF</a>`
+            : '';
+        return `
+            <div class="resource-section ${r.cls}">
+                <h5 class="res-title">${r.icon} ${r.title}</h5>
+                <div class="res-content">${r.content.replace(/\n/g, '<br>')}</div>
+                ${pdfBtn}
+            </div>
+        `;
+    }
+    if (r.type === 'list') {
+        return `
+            <div class="resource-section ${r.cls}">
+                <h5 class="res-title">${r.icon} ${r.title}</h5>
+                <ol class="res-list">
+                    ${r.items.map((it, i) => `<li><span class="q-num">${i + 1}.</span> ${it}</li>`).join('')}
+                </ol>
+            </div>
+        `;
+    }
+    if (r.type === 'quiz') {
+        return `
+            <div class="resource-section ${r.cls}">
+                <h5 class="res-title">${r.icon} ${r.title}</h5>
+                <div class="quiz-list">
+                    ${r.items.map((q, i) => `
+                        <div class="quiz-q" data-ans="${q.ans}">
+                            <p class="quiz-qtext"><strong>Q${i + 1}.</strong> ${q.q}</p>
+                            <div class="quiz-opts">
+                                ${q.opts.map((o, oi) => `<button class="quiz-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join('')}
+                            </div>
+                            <div class="quiz-answer" style="display:none;">✓ Correct answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    return '';
 }
 
 // ===== Popular Courses =====

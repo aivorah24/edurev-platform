@@ -13,8 +13,12 @@ A comprehensive education platform with curriculum syllabus for multiple boards 
 
 ## Curriculum Coverage
 
-### NCERT/CBSE/ICSE/State Boards (Classes 1-12)
+### NCERT/CBSE/State Boards (Classes 1-12)
 - **64 subjects** covering Mathematics, English, Hindi, Science, Social Science, Physics, Chemistry, Biology, Business Studies, Accountancy, Geography, Computer Science, and EVS
+
+### ICSE / ISC (Classes 1-12)
+- **ICSE (Classes 1-10):** Mathematics, English Language, English Literature, Hindi, Science, History & Civics, Geography, Computer Applications — board-exam aligned syllabus
+- **ISC (Classes 11-12):** Physics, Chemistry, Mathematics, Biology, Computer Science (Java/C++), Accountancy, Economics, Business Management, English — senior secondary streams
 
 ### Olympiads (SOF)
 - **IMO** (International Mathematics Olympiad) - Classes 1-12
@@ -32,10 +36,11 @@ A comprehensive education platform with curriculum syllabus for multiple boards 
 
 | Category | Subjects | Chapters |
 |----------|----------|----------|
-| NCERT/Board | 64 | 656 |
-| Olympiads | 56 | 248 |
-| IB | 89 | 381 |
-| **Total** | **209** | **1,285** |
+| NCERT/CBSE/State | 64 | 656 |
+| ICSE / ISC | 81 | 744 |
+| Olympiads | 56 | 448 |
+| IB | 89 | 431 |
+| **Total** | **290** | **2,279** |
 
 ## Files
 
@@ -51,6 +56,20 @@ A comprehensive education platform with curriculum syllabus for multiple boards 
 2. Select a board tab (CBSE, ICSE, State Boards, Olympiads, or IB World School)
 3. Click on a class card to view subjects
 4. Click on a subject chip to see chapter-wise syllabus with topics and concepts
+5. Click a chapter to expand its topics, then click a topic to view its **7 learning resources**:
+   - 📚 **Textbook** — topic explanation and key concepts
+   - ✍️ **Practice Questions** — 5 questions per topic
+   - ✅ **Practice Solutions** — model answers
+   - 📝 **Worksheet** — 10 questions per topic
+   - 🔑 **Worksheet Solutions** — model answers
+   - 🧠 **Quiz** — 5 interactive MCQs (click to check answers)
+   - 📄 **Test** — chapter test paper outline
+
+## Resource System
+
+Each topic in ICSE subjects generates a complete learning module with the 7 resource types above. Resources are generated dynamically using curriculum-aligned templates based on subject type (Math, Science, English, Hindi, Social, Computer). The `resources.js` file contains the generation engine with subject-specific templates.
+
+**Coverage:** All 81 ICSE/ISC subjects × 741 chapters × 1,406 topics = full resource generation across the entire ICSE board.
 
 ## Preview Server
 
