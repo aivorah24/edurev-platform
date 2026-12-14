@@ -860,7 +860,8 @@ function buildSubjectContent(type, concepts, subjTitle, topic, chapter, subjectK
     practiceQuestions: tmpl.practiceQuestions || [],
     practiceSolutions: tmpl.practiceSolutions || [],
     worksheetQuestions: tmpl.worksheetQuestions || [],
-    worksheetSolutions: tmpl.worksheetSolutions || []
+    worksheetSolutions: tmpl.worksheetSolutions || [],
+    quizQuestions: []
   };
 }
 
