@@ -354,7 +354,7 @@ const KNOWLEDGE = {
 };
 
 // Generic but topic-specific resource builder
-function buildResources(topicStr, chapter, subjectKey) {
+function buildResources(topicStr, chapter, subjectKey, topicIndex) {
   const type = getTemplateType(subjectKey);
   const classNum = (subjectKey.match(/\d+/) || ['0'])[0];
   const subjTitle = chapter.title;
@@ -365,15 +365,16 @@ function buildResources(topicStr, chapter, subjectKey) {
   const chNo = chapter.no || 0;
   if (KNOWLEDGE[kbKey] && KNOWLEDGE[kbKey][subjTitle]) {
     const kb = KNOWLEDGE[kbKey][subjTitle];
-    return buildFromKB(topic, chapter, kb, type, subjectKey, chNo);
+    return buildFromKB(topic, chapter, kb, type, subjectKey, chNo, topicIndex);
   }
 
   // Otherwise build smart topic-specific content
-  return buildSmart(topic, chapter, subjectKey, type);
+  return buildSmart(topic, chapter, subjectKey, type, chNo, topicIndex);
 }
 
-function buildFromKB(topic, chapter, kb, type, subjectKey, chNo) {
-  const pdf = getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
+function buildFromKB(topic, chapter, kb, type, subjectKey, chNo, topicIndex) {
+  // Use topic-wise PDF lookup first, fall back to chapter PDF, then subject textbook
+  const pdf = getTopicPdfUrl(subjectKey, chNo, topicIndex) || getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
   return {
     topic: topic,
     textbook: { title: `Textbook: ${chapter.title} — ${topic}`, content: kb.textbook, pdfUrl: pdf },
@@ -387,13 +388,13 @@ function buildFromKB(topic, chapter, kb, type, subjectKey, chNo) {
 }
 
 // Build smart topic-specific content by parsing topic string
-function buildSmart(topicStr, chapter, subjectKey, type) {
+function buildSmart(topicStr, chapter, subjectKey, type, chNo, topicIndex) {
   // Split topic string into individual concepts
   const concepts = topicStr.split(',').map(s => s.trim()).filter(s => s.length > 0);
   const subjTitle = chapter.title;
   const topic = topicStr;
-  const chNo = chapter.no || 0;
-  const pdfUrl = getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
+  // Use topic-wise PDF lookup first, fall back to chapter PDF, then subject textbook
+  const pdfUrl = getTopicPdfUrl(subjectKey, chNo, topicIndex) || getChapterPdfUrl(subjectKey, chNo) || getTextbookPdfUrl(subjectKey);
 
   // Build textbook content from concepts
   const textbookContent = `**${subjTitle} — ${topic}**\n\n` +
@@ -510,26 +511,127 @@ function getBoard(key) {
 }
 
 function getTextbookPdfUrl(subjectKey) {
-  // Look up subject-level PDF URL from TEXTBOOK_PDFS database (loaded from textbook-pdfs.js)
+  // Look up subject-level PDF URL from ICSE TEXTBOOK_PDFS database first
   if (typeof TEXTBOOK_PDFS !== 'undefined' && TEXTBOOK_PDFS[subjectKey]) {
     return TEXTBOOK_PDFS[subjectKey].pdfUrl || TEXTBOOK_PDFS[subjectKey].alt || null;
+  }
+  // Then check CBSE textbook PDF database
+  if (typeof CBSE_TEXTBOOK_PDFS !== 'undefined' && CBSE_TEXTBOOK_PDFS[subjectKey]) {
+    return CBSE_TEXTBOOK_PDFS[subjectKey].pdfUrl || CBSE_TEXTBOOK_PDFS[subjectKey].alt || null;
+  }
+  // Then check IB textbook PDF database
+  if (typeof IB_TEXTBOOK_PDFS !== 'undefined' && IB_TEXTBOOK_PDFS[subjectKey]) {
+    return IB_TEXTBOOK_PDFS[subjectKey].pdfUrl || IB_TEXTBOOK_PDFS[subjectKey].alt || null;
+  }
+  // Then check Olympiad textbook PDF database
+  if (typeof OLYMPIAD_TEXTBOOK_PDFS !== 'undefined' && OLYMPIAD_TEXTBOOK_PDFS[subjectKey]) {
+    return OLYMPIAD_TEXTBOOK_PDFS[subjectKey].pdfUrl || OLYMPIAD_TEXTBOOK_PDFS[subjectKey].alt || null;
   }
   return null;
 }
 
 function getChapterPdfUrl(subjectKey, chNo) {
-  // Look up chapter-specific PDF URL from CHAPTER_PDFS database (loaded from textbook-pdfs.js)
+  // Look up chapter-specific PDF URL from ICSE CHAPTER_PDFS database first
   if (typeof CHAPTER_PDFS !== 'undefined' && chNo > 0) {
     const key = subjectKey + '_ch' + chNo;
     if (CHAPTER_PDFS[key]) {
       return CHAPTER_PDFS[key].pdfUrl || null;
     }
   }
+  // Then check CBSE chapter PDF database
+  if (typeof CBSE_CHAPTER_PDFS !== 'undefined' && chNo > 0) {
+    const key = subjectKey + '_ch' + chNo;
+    if (CBSE_CHAPTER_PDFS[key]) {
+      return CBSE_CHAPTER_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Then check IB chapter PDF database
+  if (typeof IB_CHAPTER_PDFS !== 'undefined' && chNo > 0) {
+    const key = subjectKey + '_ch' + chNo;
+    if (IB_CHAPTER_PDFS[key]) {
+      return IB_CHAPTER_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Then check Olympiad chapter PDF database
+  if (typeof OLYMPIAD_CHAPTER_PDFS !== 'undefined' && chNo > 0) {
+    const key = subjectKey + '_ch' + chNo;
+    if (OLYMPIAD_CHAPTER_PDFS[key]) {
+      return OLYMPIAD_CHAPTER_PDFS[key].pdfUrl || null;
+    }
+  }
   return null;
 }
 
+function getTopicPdfUrl(subjectKey, chNo, ti) {
+  // Look up topic-specific PDF URL from ICSE TOPIC_PDFS database first
+  if (typeof TOPIC_PDFS !== 'undefined' && chNo > 0 && ti >= 0) {
+    const key = subjectKey + '_ch' + chNo + '_t' + ti;
+    if (TOPIC_PDFS[key]) {
+      return TOPIC_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Then check CBSE topic PDF database
+  if (typeof CBSE_TOPIC_PDFS !== 'undefined' && chNo > 0 && ti >= 0) {
+    const key = subjectKey + '_ch' + chNo + '_t' + ti;
+    if (CBSE_TOPIC_PDFS[key]) {
+      return CBSE_TOPIC_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Then check IB topic PDF database
+  if (typeof IB_TOPIC_PDFS !== 'undefined' && chNo > 0 && ti >= 0) {
+    const key = subjectKey + '_ch' + chNo + '_t' + ti;
+    if (IB_TOPIC_PDFS[key]) {
+      return IB_TOPIC_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Then check Olympiad topic PDF database
+  if (typeof OLYMPIAD_TOPIC_PDFS !== 'undefined' && chNo > 0 && ti >= 0) {
+    const key = subjectKey + '_ch' + chNo + '_t' + ti;
+    if (OLYMPIAD_TOPIC_PDFS[key]) {
+      return OLYMPIAD_TOPIC_PDFS[key].pdfUrl || null;
+    }
+  }
+  // Fallback to chapter PDF if topic PDF not found
+  return getChapterPdfUrl(subjectKey, chNo);
+}
+
 function getTb(key) {
-  const tbMap = {
+  // CBSE/NCERT textbook names (check first since keys are short)
+  const cbseTbMap = {
+    'math': 'NCERT Mathematics', 'math2': 'NCERT Mathematics Class 2', 'math3': 'NCERT Mathematics Class 3',
+    'math4': 'NCERT Mathematics Class 4', 'math5': 'NCERT Mathematics Class 5', 'math6': 'NCERT Mathematics Class 6',
+    'math7': 'NCERT Mathematics Class 7', 'math8': 'NCERT Mathematics Class 8', 'math9': 'NCERT Mathematics Class 9',
+    'math10': 'NCERT Mathematics Class 10', 'math11': 'NCERT Mathematics Class 11', 'math12': 'NCERT Mathematics Class 12',
+    'english': 'NCERT English (Rimjhim)', 'english2': 'NCERT English Class 2 (Marigold)',
+    'english3': 'NCERT English Class 3 (Marigold)', 'english4': 'NCERT English Class 4 (Marigold)',
+    'english5': 'NCERT English Class 5 (Marigold)', 'english6': 'NCERT English Class 6 (Vasant)',
+    'english7': 'NCERT English Class 7 (Malika)', 'english8': 'NCERT English Class 8 (Honeydew)',
+    'english9': 'NCERT English Class 9 (Beehive)', 'english10': 'NCERT English Class 10 (First Flight)',
+    'hindi': 'NCERT Hindi (Rimjhim)', 'hindi2': 'NCERT Hindi Class 2 (Rimjhim)',
+    'hindi3': 'NCERT Hindi Class 3 (Rimjhim)', 'hindi4': 'NCERT Hindi Class 4 (Rimjhim)',
+    'hindi5': 'NCERT Hindi Class 5 (Rimjhim)', 'hindi6': 'NCERT Hindi Class 6 (Vasant)',
+    'hindi7': 'NCERT Hindi Class 7 (Aroh)', 'hindi8': 'NCERT Hindi Class 8 (Aroh)',
+    'hindi9': 'NCERT Hindi Class 9 (Kshitij)', 'hindi10': 'NCERT Hindi Class 10 (Kshitij)',
+    'evs': 'NCERT EVS', 'evs2': 'NCERT EVS Class 2', 'evs3': 'NCERT EVS Class 3',
+    'evs4': 'NCERT EVS Class 4', 'evs5': 'NCERT EVS Class 5',
+    'science': 'NCERT Science', 'science3': 'NCERT Science Class 3', 'science4': 'NCERT Science Class 4',
+    'science5': 'NCERT Science Class 5', 'science6': 'NCERT Science Class 6', 'science7': 'NCERT Science Class 7',
+    'science8': 'NCERT Science Class 8', 'science9': 'NCERT Science Class 9', 'science10': 'NCERT Science Class 10',
+    'social': 'NCERT Social Science', 'social6': 'NCERT Social Science Class 6',
+    'social7': 'NCERT Social Science Class 7', 'social8': 'NCERT Social Science Class 8',
+    'social9': 'NCERT Social Science Class 9', 'social10': 'NCERT Social Science Class 10',
+    'computer': 'NCERT Computer Science',
+    'physics': 'NCERT Physics Class 11', 'physics12': 'NCERT Physics Class 12',
+    'chemistry': 'NCERT Chemistry Class 11', 'chemistry12': 'NCERT Chemistry Class 12',
+    'biology': 'NCERT Biology Class 11', 'biology12': 'NCERT Biology Class 12',
+    'business': 'NCERT Business Studies Class 11', 'business12': 'NCERT Business Studies Class 12',
+    'accountancy': 'NCERT Accountancy Class 11', 'accountancy12': 'NCERT Accountancy Class 12'
+  };
+  for (const [k, v] of Object.entries(cbseTbMap)) {
+    if (key === k || key.startsWith(k + 'Class') || (key.startsWith(k) && !key.match(/[a-z]/i))) return v;
+  }
+  // ICSE/ISC textbook names
+  const icseTbMap = {
     'icseMath': 'Selina/R.S. Aggarwal Mathematics', 'icsePhysics': 'Selina Concise Physics',
     'icseChemistry': 'Selina Concise Chemistry', 'icseBiology': 'Selina Concise Biology',
     'icseCompApp': 'Sumita Arora Computer Applications', 'icseEngLang': 'ICSE English Language',
@@ -540,10 +642,20 @@ function getTb(key) {
     'iscCompSci': 'Sumita Arora Computer Science', 'iscAccountancy': 'S. Chand Accountancy',
     'iscEconomics': 'S. Chand Economics', 'iscBizMgmt': 'S. Chand Business Management'
   };
-  for (const [k, v] of Object.entries(tbMap)) {
+  for (const [k, v] of Object.entries(icseTbMap)) {
     if (key.includes(k)) return v;
   }
-  return 'ICSE/ISC Textbook';
+  // IB (PYP/MYP/DP) textbook names
+  if (key.startsWith('pyp')) return 'IB Primary Years Programme (PYP) Textbook';
+  if (key.startsWith('myp')) return 'IB Middle Years Programme (MYP) Textbook';
+  if (key.startsWith('dp')) return 'IB Diploma Programme (DP) Textbook';
+  // Olympiad (SOF) textbook names
+  if (key.startsWith('imo')) return 'International Mathematics Olympiad (IMO) Textbook';
+  if (key.startsWith('iso')) return 'International Science Olympiad (ISO) Textbook';
+  if (key.startsWith('ieo')) return 'International English Olympiad (IEO) Textbook';
+  if (key.startsWith('igko')) return 'International General Knowledge Olympiad (IGKO) Textbook';
+  if (key.startsWith('ico')) return 'International Computer Science Olympiad (ICO) Textbook';
+  return 'NCERT/CBSE Textbook';
 }
 
 function getUnit(type, concept) {
@@ -577,8 +689,8 @@ function getTemplateType(key) {
 }
 
 // ===== Main generation function =====
-function generateTopicResources(topicStr, chapter, subjectKey) {
-  return buildResources(topicStr, chapter, subjectKey);
+function generateTopicResources(topicStr, chapter, subjectKey, topicIndex) {
+  return buildResources(topicStr, chapter, subjectKey, topicIndex);
 }
 
 // Export

@@ -180,7 +180,7 @@ function showSubjectSyllabus(key) {
             resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; r.dataset.open = '0'; });
             tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => t.textContent = '+');
 
-            resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr);
+            resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr, ti);
             resArea.style.display = 'block';
             resArea.dataset.open = '1';
             tip.querySelector('.topic-toggle').textContent = '−';
@@ -208,8 +208,8 @@ function showSubjectSyllabus(key) {
 }
 
 // ===== Generate Topic Resource HTML =====
-function generateTopicResourceHTML(key, chapter, ti, topicStr) {
-    const resources = generateTopicResources(topicStr, chapter, key);
+function generateTopicResourceHTML(key, chapter, ti, topicStr, topicIndex) {
+    const resources = generateTopicResources(topicStr, chapter, key, topicIndex);
     const resList = [
         { icon: '📚', title: resources.textbook.title, type: 'text', content: resources.textbook.content, pdfUrl: resources.textbook.pdfUrl || null, cls: 'res-textbook' },
         { icon: '✍️', title: resources.practiceQuestions.title, type: 'list', items: resources.practiceQuestions.questions, cls: 'res-practice' },
@@ -232,6 +232,17 @@ function renderResourceSection(r) {
         const pdfBtn = r.pdfUrl
             ? `<a href="${r.pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">📖 Download/Open Textbook PDF</a>`
             : '';
+        // For Textbook resource: show topic-wise content + PDF link
+        if (r.cls === 'res-textbook') {
+            return `
+                <div class="resource-section ${r.cls}">
+                    <h5 class="res-title">${r.icon} ${r.title}</h5>
+                    <div class="res-content">${r.content.replace(/\n/g, '<br>')}</div>
+                    ${pdfBtn}
+                </div>
+            `;
+        }
+        // For other text resources (e.g., Test): show content + optional PDF
         return `
             <div class="resource-section ${r.cls}">
                 <h5 class="res-title">${r.icon} ${r.title}</h5>

@@ -1062,6 +1062,13 @@ img { max-width: 100%; }
 .syllabus-preview .pdf-download-btn:active {
     transform: translateY(0);
 }
+/* Textbook hint */
+.syllabus-preview .res-pdf-hint {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin: 8px 0 0 0;
+    font-style: italic;
+}
 .syllabus-preview .res-list {
     list-style: decimal;
     padding-left: 20px;
