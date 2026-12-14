@@ -115,8 +115,8 @@ function showSubjectSyllabus(key) {
                     <strong>${ch.title}</strong>
                     <span class="ch-toggle">▼</span>
                 </div>
+                <div class="topics-list">${topicsHTML}</div>
                 <div class="chapter-body" style="display:none;">
-                    <div class="topics-list">${topicsHTML}</div>
                     <div class="topic-resources" id="res-${key}-${ch.no}"></div>
                 </div>
             </div>
