@@ -371,13 +371,28 @@ function closeModal(id) {
     }
 }
 
-// ===== PDF Viewer (opens PDFs in a new tab) =====
-// External PDF hosts (NCERT, etc.) block iframe embedding via X-Frame-Options/CORS,
-// so we open the PDF directly in a new tab instead of trying to embed it.
+// ===== PDF Viewer (displays PDF inside the website via Google Docs Viewer) =====
+// NCERT and many PDF hosts block direct iframe embedding (X-Frame-Options/CORS).
+// Google Docs Viewer fetches the PDF server-side and renders it in an embeddable frame,
+// so the PDF displays inside the website itself.
 function openPdfViewer(pdfUrl, title) {
-    if (!pdfUrl) return;
-    // Open PDF in a new tab so the user can view/download it reliably
-    window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+    const modal = document.getElementById('pdfViewerModal');
+    const frame = document.getElementById('pdfViewerFrame');
+    const titleEl = document.getElementById('pdfViewerTitle');
+    const downloadEl = document.getElementById('pdfViewerDownload');
+    const fallbackEl = document.getElementById('pdfViewerFallback');
+    if (!modal || !frame || !pdfUrl) return;
+
+    // Set title and direct links (download/fallback open the raw PDF)
+    if (titleEl) titleEl.textContent = '📖 ' + (title || 'Textbook PDF');
+    if (downloadEl) downloadEl.href = pdfUrl;
+    if (fallbackEl) fallbackEl.href = pdfUrl;
+
+    // Use Google Docs Viewer to render the PDF inside the website
+    const viewerUrl = 'https://docs.google.com/viewer?url=' + encodeURIComponent(pdfUrl) + '&embedded=true';
+    frame.src = viewerUrl;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
 
 function closePdfViewer() {
