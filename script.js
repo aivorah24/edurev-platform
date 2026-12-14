@@ -176,6 +176,15 @@ function showSubjectSyllabus(key) {
                 return;
             }
 
+            // Ensure chapter body is expanded (topic-resources lives inside it)
+            const chapterBody = resArea.parentElement;
+            const chapterHeader = chapterBody.previousElementSibling;
+            if (chapterBody && chapterBody.style.display === 'none' && chapterHeader) {
+                chapterBody.style.display = 'block';
+                const chToggle = chapterHeader.querySelector('.ch-toggle');
+                if (chToggle) chToggle.textContent = '▲';
+            }
+
             // Collapse others in same chapter
             resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; r.dataset.open = '0'; });
             tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => t.textContent = '+');
