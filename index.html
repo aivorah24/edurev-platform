@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Education Revolution | Everything you need to crack your Exam</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span class="topbar-tagline">EduLearn stands for Education Revolution</span>
+            <div class="topbar-links">
+                <a href="#exams">Entrance Exams</a>
+                <a href="#schools">School Exams</a>
+                <a href="#app">App Features</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">EduLearn</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#schools" class="active">Schools</a></li>
+                <li><a href="#exams">Entrance Exams</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#courses">Courses</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search for courses, exams...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="btn-login" onclick="openModal('loginModal')">Login</button>
+                <button class="btn-signup" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#schools">Schools</a>
+            <a href="#exams">Entrance Exams</a>
+            <a href="#features">Features</a>
+            <a href="#courses">Courses</a>
+            <a href="#app">App</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Everything you need to <span class="highlight">crack your Exam</span></h1>
+                <p class="hero-subtitle">Notes, Videos, MCQs & Tests — all in one place. Join millions of students preparing with EduLearn.</p>
+                <a href="#schools" class="btn-primary btn-hero">Start Learning for Free →</a>
+                <div class="hero-trust">
+                    <span>✓ Free</span>
+                    <span>✓ 3.2 Cr+ Students</span>
+                    <span>✓ 4.7★ Rating</span>
+                </div>
+            </div>
+            <div class="hero-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">3.2 Cr+</span>
+                    <span class="stat-label">Students on EduLearn</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">4.7/5</span>
+                    <span class="stat-label">150K+ App Ratings</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">55 Cr+</span>
+                    <span class="stat-label">Docs & Videos Viewed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">280 Cr+</span>
+                    <span class="stat-label">MCQs Attempted</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="container">
+            <p>Trusted by Millions of Students & Backed by</p>
+            <div class="trust-logos">
+                <span>CBSE</span>
+                <span>ICSE</span>
+                <span>UPSC</span>
+                <span>NEET</span>
+                <span>JEE</span>
+                <span>CAT</span>
+                <span>CLAT</span>
+                <span>GMAT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Choose Class or Exam Section -->
+    <section id="schools" class="section choose-section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Class or Exam</h2>
+            <p class="section-subtitle">Select your class or exam to get started with curated courses</p>
+
+            <!-- School Classes -->
+            <div class="class-tabs">
+                <button class="class-tab active" data-tab="cbse">CBSE Schools</button>
+                <button class="class-tab" data-tab="icse">ICSE</button>
+                <button class="class-tab" data-tab="state">State Boards</button>
+                <button class="class-tab" data-tab="olympiad">🏆 Olympiads</button>
+                <button class="class-tab" data-tab="ib">🌐 IB World School</button>
+            </div>
+
+            <div class="class-grid" id="cbseClasses">
+                <!-- Classes injected by JS -->
+            </div>
+            <div class="class-grid" id="icseClasses" style="display:none;">
+                <!-- Classes injected by JS -->
+            </div>
+            <div class="class-grid" id="stateClasses" style="display:none;">
+                <!-- Classes injected by JS -->
+            </div>
+            <div class="class-grid" id="olympiadClasses" style="display:none;">
+                <!-- Classes injected by JS -->
+            </div>
+            <div class="class-grid" id="ibClasses" style="display:none;">
+                <!-- Classes injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrance Exams Section -->
+    <section id="exams" class="section exams-section section-alt">
+        <div class="container">
+            <h2 class="section-title">Entrance Exams</h2>
+            <p class="section-subtitle">Prepare for competitive exams with expert-curated content</p>
+
+            <div class="exam-categories">
+                <div class="exam-category">
+                    <h3>🏛️ Government & Competitive</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">UPSC</a>
+                        <a href="#" class="exam-tag">SSC CGL</a>
+                        <a href="#" class="exam-tag">Bank Exams</a>
+                        <a href="#" class="exam-tag">Railway</a>
+                        <a href="#" class="exam-tag">CTET</a>
+                        <a href="#" class="exam-tag">Defence</a>
+                        <a href="#" class="exam-tag">Police</a>
+                        <a href="#" class="exam-tag">Insurance</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>🎓 Management & Aptitude</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">CAT</a>
+                        <a href="#" class="exam-tag">GMAT</a>
+                        <a href="#" class="exam-tag">GRE</a>
+                        <a href="#" class="exam-tag">CMAT</a>
+                        <a href="#" class="exam-tag">MAT</a>
+                        <a href="#" class="exam-tag">XAT</a>
+                        <a href="#" class="exam-tag">SNAP</a>
+                        <a href="#" class="exam-tag">IIFT</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>⚕️ Medical</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">NEET</a>
+                        <a href="#" class="exam-tag">AIIMS</a>
+                        <a href="#" class="exam-tag">JIPMER</a>
+                        <a href="#" class="exam-tag">Nursing</a>
+                        <a href="#" class="exam-tag">Pharmacy</a>
+                        <a href="#" class="exam-tag">USMLE</a>
+                        <a href="#" class="exam-tag">NCLEX</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>🔬 Engineering</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">JEE Main</a>
+                        <a href="#" class="exam-tag">JEE Advanced</a>
+                        <a href="#" class="exam-tag">GATE</a>
+                        <a href="#" class="exam-tag">IIT JAM</a>
+                        <a href="#" class="exam-tag">EAMCET</a>
+                        <a href="#" class="exam-tag">BITSAT</a>
+                        <a href="#" class="exam-tag">VITEEE</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>⚖️ Law</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">CLAT</a>
+                        <a href="#" class="exam-tag">AILET</a>
+                        <a href="#" class="exam-tag">LSAT</a>
+                        <a href="#" class="exam-tag">SLAT</a>
+                        <a href="#" class="exam-tag">MH CET Law</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>🌍 International</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">SAT</a>
+                        <a href="#" class="exam-tag">ACT</a>
+                        <a href="#" class="exam-tag">IELTS</a>
+                        <a href="#" class="exam-tag">TOEFL</a>
+                        <a href="#" class="exam-tag">PTE</a>
+                        <a href="#" class="exam-tag">MCAT</a>
+                        <a href="#" class="exam-tag">UCAT</a>
+                        <a href="#" class="exam-tag">BMAT</a>
+                    </div>
+                </div>
+                <div class="exam-category">
+                    <h3>📚 University & Others</h3>
+                    <div class="exam-tags">
+                        <a href="#" class="exam-tag">CUET</a>
+                        <a href="#" class="exam-tag">UGC NET</a>
+                        <a href="#" class="exam-tag">JRF</a>
+                        <a href="#" class="exam-tag">CFA</a>
+                        <a href="#" class="exam-tag">CA</a>
+                        <a href="#" class="exam-tag">CS</a>
+                        <a href="#" class="exam-tag">CMA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features-section">
+        <div class="container">
+            <h2 class="section-title">Everything you need for your Exam at one place</h2>
+            <p class="section-subtitle">Comprehensive preparation tools designed for success</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Smart Notes</h3>
+                    <p>Concise, exam-focused notes curated by top educators. Revise quickly and effectively.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3>Video Lectures</h3>
+                    <p>100K+ video lessons covering every topic. Learn from experts at your own pace.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❓</div>
+                    <h3>MCQ Tests</h3>
+                    <p>280 Cr+ MCQs attempted. Practice with chapter-wise and full-length tests.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Test Analytics</h3>
+                    <p>Detailed insights on your performance. Identify weak areas and improve.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🃏</div>
+                    <h3>Flashcards</h3>
+                    <p>Flip. Recall. Repeat. Quick revision tool for formulas, dates, and facts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Structured Courses</h3>
+                    <p>1000+ curated courses following your syllabus. Complete preparation roadmap.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Doubt Community</h3>
+                    <p>Ask questions and get answers from peers and experts. Never get stuck.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Previous Papers</h3>
+                    <p>Access previous year question papers with detailed solutions.</p>
+                </div>
+            </div>
+            <div class="features-cta">
+                <a href="#" class="btn-primary" onclick="openModal('signupModal')">Sign Up for Free</a>
+                <span class="features-trust">Trusted by 3.2 Cr+ students globally</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section id="app" class="section app-section">
+        <div class="container app-container">
+            <div class="app-content">
+                <h2>Learn from <span class="highlight">Anywhere, Anytime</span></h2>
+                <p>Download the EduLearn app and carry your entire preparation in your pocket. Learn on the go, offline access, and personalized recommendations.</p>
+                <ul class="app-features">
+                    <li>✓ Offline video downloads</li>
+                    <li>✓ Personalized study plan</li>
+                    <li>✓ Daily practice questions</li>
+                    <li>✓ Live doubt solving</li>
+                    <li>✓ Performance tracking</li>
+                </ul>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <span class="app-btn-icon">▶</span>
+                        <div>
+                            <small>GET IT ON</small>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <span class="app-btn-icon">🍎</span>
+                        <div>
+                            <small>Download on the</small>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="app-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-header">EduLearn</div>
+                        <div class="phone-content">
+                            <div class="phone-card">📚 My Courses</div>
+                            <div class="phone-card">🎬 Watch Next</div>
+                            <div class="phone-card">❓ Daily Quiz</div>
+                            <div class="phone-card">📊 Progress</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Preview Section -->
+    <section id="courses" class="section courses-section section-alt">
+        <div class="container">
+            <h2 class="section-title">Popular Courses</h2>
+            <p class="section-subtitle">Explore our most popular courses across all classes and exams</p>
+            <div class="course-tabs">
+                <button class="course-tab active" data-filter="all">All</button>
+                <button class="course-tab" data-filter="school">School</button>
+                <button class="course-tab" data-filter="upsc">UPSC</button>
+                <button class="course-tab" data-filter="jeeneet">JEE/NEET</button>
+                <button class="course-tab" data-filter="commerce">Commerce</button>
+            </div>
+            <div class="popular-courses" id="popularCourses">
+                <!-- Courses injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Loved by Students</h2>
+            <p class="section-subtitle">See what our students have to say</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"EduLearn helped me crack UPSC CSE. The notes and tests were exactly what I needed. Best platform for competitive exams!"</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>Rahul Sharma</strong>
+                            <small>UPSC CSE 2025</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"My daughter's Class 3 scores improved dramatically. The videos are engaging and the worksheets are perfect."</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>Priya Menon</strong>
+                            <small>Parent, CBSE Class 3</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Got 99.6 percentile in JEE Main! The chapter-wise tests and analysis helped me identify and fix my weak areas."</p>
+                    <div class="testimonial-author">
+                        <span class="author-avatar">👤</span>
+                        <div>
+                            <strong>Amit Kumar</strong>
+                            <small>JEE Main 2025</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container cta-container">
+            <h2>Ready to Start Your Preparation?</h2>
+            <p>Join 3.2 Crore+ students and get access to thousands of free courses, videos, and tests.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary" onclick="openModal('signupModal')">Get Started Free</a>
+                <a href="#courses" class="btn-secondary">Browse Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🎓</span>
+                        <span class="logo-text">EduLearn</span>
+                    </a>
+                    <p>The complete education platform for school students and competitive exam aspirants. Learn, practice, and succeed.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="YouTube">📺</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Schools</h4>
+                    <ul>
+                        <li><a href="/class-1">Class 1</a></li>
+                        <li><a href="/class-2">Class 2</a></li>
+                        <li><a href="/class-3">Class 3</a></li>
+                        <li><a href="/class-4">Class 4</a></li>
+                        <li><a href="/class-5">Class 5</a></li>
+                        <li><a href="/class-6">Class 6</a></li>
+                        <li><a href="/class-7">Class 7</a></li>
+                        <li><a href="/class-8">Class 8</a></li>
+                        <li><a href="/class-9">Class 9</a></li>
+                        <li><a href="/class-10">Class 10</a></li>
+                        <li><a href="/class-11">Class 11</a></li>
+                        <li><a href="/class-12">Class 12</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Competitive Exams</h4>
+                    <ul>
+                        <li><a href="/upsc">UPSC</a></li>
+                        <li><a href="/neet">NEET</a></li>
+                        <li><a href="/jee">JEE</a></li>
+                        <li><a href="/cat">CAT</a></li>
+                        <li><a href="/clat">CLAT</a></li>
+                        <li><a href="/gate">GATE</a></li>
+                        <li><a href="/ssc">SSC CGL</a></li>
+                        <li><a href="/bank">Bank Exams</a></li>
+                        <li><a href="/ctet">CTET</a></li>
+                        <li><a href="/cuet">CUET</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/careers">Careers</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/pricing">Pricing</a></li>
+                        <li><a href="/faq">FAQs</a></li>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get the App</h4>
+                    <p>Download EduLearn app for offline access and personalized learning.</p>
+                    <div class="footer-app-btns">
+                        <a href="#" class="footer-app-btn">Google Play</a>
+                        <a href="#" class="footer-app-btn">App Store</a>
+                    </div>
+                    <div class="footer-contact">
+                        <p>📧 support@edulearn.in</p>
+                        <p>📞 1800-123-4567</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduLearn. All rights reserved. This is a template website for demonstration.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal('loginModal')"></div>
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+            <h2>Welcome Back! 👋</h2>
+            <p>Log in to continue your learning journey</p>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label>Email or Mobile</label>
+                    <input type="text" placeholder="Enter your email or mobile">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password">
+                </div>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+                <button type="button" class="btn-primary btn-full">Login</button>
+            </form>
+            <div class="auth-divider">or</div>
+            <button class="btn-social">🔵 Continue with Google</button>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal')">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal('signupModal')"></div>
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+            <h2>Join EduLearn 🎓</h2>
+            <p>Sign up for free and start learning today</p>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Mobile</label>
+                    <input type="tel" placeholder="Enter your mobile number">
+                </div>
+                <div class="form-group">
+                    <label>I am a</label>
+                    <select>
+                        <option>School Student</option>
+                        <option>UPSC Aspirant</option>
+                        <option>JEE/NEET Aspirant</option>
+                        <option>Commerce Student</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password">
+                </div>
+                <button type="button" class="btn-primary btn-full">Create Account</button>
+            </form>
+            <div class="auth-divider">or</div>
+            <button class="btn-social">🔵 Continue with Google</button>
+            <p class="auth-switch">Already have an account? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal')">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Class Detail Modal -->
+    <div id="classModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal('classModal')"></div>
+        <div class="modal-box modal-box-lg">
+            <button class="modal-close" onclick="closeModal('classModal')">✕</button>
+            <div id="classModalContent">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="syllabus.js"></script>
+    <script src="syllabus-full.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
