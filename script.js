@@ -371,24 +371,13 @@ function closeModal(id) {
     }
 }
 
-// ===== PDF Viewer (opens PDFs within the website) =====
+// ===== PDF Viewer (opens PDFs in a new tab) =====
+// External PDF hosts (NCERT, etc.) block iframe embedding via X-Frame-Options/CORS,
+// so we open the PDF directly in a new tab instead of trying to embed it.
 function openPdfViewer(pdfUrl, title) {
-    const modal = document.getElementById('pdfViewerModal');
-    const frame = document.getElementById('pdfViewerFrame');
-    const titleEl = document.getElementById('pdfViewerTitle');
-    const downloadEl = document.getElementById('pdfViewerDownload');
-    const fallbackEl = document.getElementById('pdfViewerFallback');
-    if (!modal || !frame) return;
-
-    // Set title and links
-    if (titleEl) titleEl.textContent = '📖 ' + (title || 'Textbook PDF');
-    if (downloadEl) downloadEl.href = pdfUrl;
-    if (fallbackEl) fallbackEl.href = pdfUrl;
-
-    // Load PDF in iframe (opens within the website)
-    frame.src = pdfUrl;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (!pdfUrl) return;
+    // Open PDF in a new tab so the user can view/download it reliably
+    window.open(pdfUrl, '_blank', 'noopener,noreferrer');
 }
 
 function closePdfViewer() {
