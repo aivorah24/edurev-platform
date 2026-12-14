@@ -400,86 +400,99 @@ function buildSmart(topicStr, chapter, subjectKey, type, chNo, topicIndex) {
   const textbookName = getTb(subjectKey);
 
   // Subject-specific content generators for richer textbook explanations
-  const subjectContent = buildSubjectContent(type, concepts, subjTitle, topic, chapter, subjectKey);
+  const subjectContent = buildSubjectContent(type, concepts, subjTitle, topic, chapter, subjectKey) || {};
+
+  // Safe helpers to avoid crashes if any property is missing/undefined
+  const scIntro = subjectContent.intro || `This chapter on **${subjTitle}** covers important concepts for Class ${subjectKey.match(/\d+/) || ''}.`;
+  const scExplanation = subjectContent.explanation || `${concepts[0] || topic} is the central topic of this chapter.`;
+  const scFormulas = subjectContent.formulas || `• Key concepts and definitions related to ${concepts[0] || topic}`;
+  const scExamples = subjectContent.examples || `Example: Apply the concept of ${concepts[0] || topic} to solve a problem.`;
+  const scObjectives = (Array.isArray(subjectContent.objectives) && subjectContent.objectives.length)
+    ? subjectContent.objectives : [`Understand the core concept of ${concepts[0] || topic}`];
+  const scApplications = subjectContent.applications || `The concepts in this chapter have many real-world applications.`;
+  const scMistakes = subjectContent.mistakes || `Students should practice regularly and pay attention to details.`;
+  const scConceptNotes = Array.isArray(subjectContent.conceptNotes) ? subjectContent.conceptNotes : [];
+  const scPracticeQ = (Array.isArray(subjectContent.practiceQuestions) && subjectContent.practiceQuestions.length)
+    ? subjectContent.practiceQuestions : null;
+  const scPracticeSol = (Array.isArray(subjectContent.practiceSolutions) && subjectContent.practiceSolutions.length)
+    ? subjectContent.practiceSolutions : null;
+  const scWorksheetQ = (Array.isArray(subjectContent.worksheetQuestions) && subjectContent.worksheetQuestions.length)
+    ? subjectContent.worksheetQuestions : null;
+  const scWorksheetSol = (Array.isArray(subjectContent.worksheetSolutions) && subjectContent.worksheetSolutions.length)
+    ? subjectContent.worksheetSolutions : null;
+  const scQuizQ = (Array.isArray(subjectContent.quizQuestions) && subjectContent.quizQuestions.length)
+    ? subjectContent.quizQuestions : null;
+  const firstExpl = String(scExplanation).split('.')[0] || 'the key concepts';
+  const appParts = String(scApplications).split('.');
 
   // Build textbook content from concepts + subject-specific material
   const textbookContent = `**${subjTitle} — ${topic}**\n\n` +
     `**Board:** ${board} | **Class:** ${subjectKey.match(/\d+/) || ['IX/10']} | **Chapter ${chNo}:** ${subjTitle}\n\n` +
-    `${subjectContent.intro}\n\n` +
+    `${scIntro}\n\n` +
     `**Key Concepts Covered:**\n` +
-    concepts.map((c, i) => `${i + 1}. **${c}** — ${subjectContent.conceptNotes[i] || 'detailed explanation with definitions, principles, and examples'}`).join('\n') +
-    `\n\n**Detailed Explanation:**\n${subjectContent.explanation}\n\n` +
-    `**Important Formulas / Definitions:**\n${subjectContent.formulas}\n\n` +
-    `**Worked Examples:**\n${subjectContent.examples}\n\n` +
+    concepts.map((c, i) => `${i + 1}. **${c}** — ${scConceptNotes[i] || 'detailed explanation with definitions, principles, and examples'}`).join('\n') +
+    `\n\n**Detailed Explanation:**\n${scExplanation}\n\n` +
+    `**Important Formulas / Definitions:**\n${scFormulas}\n\n` +
+    `**Worked Examples:**\n${scExamples}\n\n` +
     `**Learning Objectives:** After studying this topic, you will be able to:\n` +
-    subjectContent.objectives.map(o => `• ${o}`).join('\n') +
-    `\n\n**Real-World Applications:** ${subjectContent.applications}\n\n` +
-    `**Common Mistakes to Avoid:** ${subjectContent.mistakes}\n\n` +
+    scObjectives.map(o => `• ${o}`).join('\n') +
+    `\n\n**Real-World Applications:** ${scApplications}\n\n` +
+    `**Common Mistakes to Avoid:** ${scMistakes}\n\n` +
     `**Textbook Reference:** See ${textbookName} for detailed explanations, diagrams, and solved examples.`;
 
   // Build practice questions based on concepts
-  const practiceQ = subjectContent.practiceQuestions.length > 0
-    ? subjectContent.practiceQuestions
-    : [
-        `Define and explain the concept of "${concepts[0] || topic}".`,
-        `List and describe the key ideas in this topic: ${concepts.slice(0, 3).join(', ')}.`,
-        `Explain the difference between any two concepts from this topic.`,
-        `Give two real-life examples related to this topic.`,
-        `Solve a numerical/analytical problem involving ${concepts[0] || topic}.`
-      ];
+  const practiceQ = scPracticeQ || [
+    `Define and explain the concept of "${concepts[0] || topic}".`,
+    `List and describe the key ideas in this topic: ${concepts.slice(0, 3).join(', ')}.`,
+    `Explain the difference between any two concepts from this topic.`,
+    `Give two real-life examples related to this topic.`,
+    `Solve a numerical/analytical problem involving ${concepts[0] || topic}.`
+  ];
 
   // Build practice solutions
-  const practiceSol = subjectContent.practiceSolutions.length > 0
-    ? subjectContent.practiceSolutions
-    : [
-        `${concepts[0] || topic} is defined as ${subjectContent.conceptNotes[0] || 'a fundamental concept of this chapter'}. Key points: ${subjectContent.explanation.split('.')[0] || 'see textbook'}...`,
-        `The key ideas are: (1) ${concepts[0] || 'concept 1'} — ${subjectContent.conceptNotes[0] || 'explained'} (2) ${concepts[1] || 'concept 2'} — ${subjectContent.conceptNotes[1] || 'explained'} (3) ${concepts[2] || 'concept 3'} — ${subjectContent.conceptNotes[2] || 'explained'}.`,
-        `Difference: ${concepts[0] || 'Concept A'} refers to ${subjectContent.conceptNotes[0] || 'one idea'} while ${concepts[1] || 'Concept B'} refers to ${subjectContent.conceptNotes[1] || 'another idea'}.`,
-        `Examples: (1) ${subjectContent.applications.split('.')[0] || 'real-world use'} (2) ${subjectContent.applications.split('.')[1] || 'another application'}.`,
-        `Solution: Applying the concept of ${concepts[0] || topic} as explained above, we get the required answer.`
-      ];
+  const practiceSol = scPracticeSol || [
+    `${concepts[0] || topic} is defined as ${scConceptNotes[0] || 'a fundamental concept of this chapter'}. Key points: ${firstExpl}...`,
+    `The key ideas are: (1) ${concepts[0] || 'concept 1'} — ${scConceptNotes[0] || 'explained'} (2) ${concepts[1] || 'concept 2'} — ${scConceptNotes[1] || 'explained'} (3) ${concepts[2] || 'concept 3'} — ${scConceptNotes[2] || 'explained'}.`,
+    `Difference: ${concepts[0] || 'Concept A'} refers to ${scConceptNotes[0] || 'one idea'} while ${concepts[1] || 'Concept B'} refers to ${scConceptNotes[1] || 'another idea'}.`,
+    `Examples: (1) ${appParts[0] || 'real-world use'} (2) ${appParts[1] || 'another application'}.`,
+    `Solution: Applying the concept of ${concepts[0] || topic} as explained above, we get the required answer.`
+  ];
 
   // Build worksheet
-  const worksheet = subjectContent.worksheetQuestions.length > 0
-    ? subjectContent.worksheetQuestions
-    : [
-        `Q1. Define ${concepts[0] || 'the main concept'} in your own words.`,
-        `Q2. State the main principle related to ${concepts[1] || concepts[0] || topic}.`,
-        `Q3. True or False: ${concepts[0] || topic} is a key concept in this chapter.`,
-        `Q4. Multiple Choice: Which of the following relates to ${concepts[2] || concepts[0] || topic}?`,
-        `Q5. Give two examples of ${concepts[0] || topic} in real life.`,
-        `Q6. Explain the relationship between ${concepts[0] || 'concept 1'} and ${concepts[1] || 'concept 2'}.`,
-        `Q7. Short answer: What is the significance of ${concepts[3] || concepts[0] || topic}?`,
-        `Q8. Application: Where is ${concepts[0] || topic} used in daily life?`,
-        `Q9. Compare and contrast any two concepts from this topic.`,
-        `Q10. Challenge: Advanced problem combining ${concepts.slice(0, 2).join(' and ')}.`
-      ];
+  const worksheet = scWorksheetQ || [
+    `Q1. Define ${concepts[0] || 'the main concept'} in your own words.`,
+    `Q2. State the main principle related to ${concepts[1] || concepts[0] || topic}.`,
+    `Q3. True or False: ${concepts[0] || topic} is a key concept in this chapter.`,
+    `Q4. Multiple Choice: Which of the following relates to ${concepts[2] || concepts[0] || topic}?`,
+    `Q5. Give two examples of ${concepts[0] || topic} in real life.`,
+    `Q6. Explain the relationship between ${concepts[0] || 'concept 1'} and ${concepts[1] || 'concept 2'}.`,
+    `Q7. Short answer: What is the significance of ${concepts[3] || concepts[0] || topic}?`,
+    `Q8. Application: Where is ${concepts[0] || topic} used in daily life?`,
+    `Q9. Compare and contrast any two concepts from this topic.`,
+    `Q10. Challenge: Advanced problem combining ${concepts.slice(0, 2).join(' and ')}.`
+  ];
 
   // Build worksheet solutions
-  const worksheetSol = subjectContent.worksheetSolutions.length > 0
-    ? subjectContent.worksheetSolutions
-    : [
-        `A1. ${concepts[0] || 'The concept'} is defined as ${subjectContent.conceptNotes[0] || 'explained above'} with full explanation.`,
-        `A2. The principle states that ${subjectContent.explanation.split('.')[0] || 'see detailed explanation'}...`,
-        `A3. True — Reason: ${concepts[0] || topic} is indeed a fundamental concept covered in this chapter.`,
-        `A4. (b) ${concepts[2] || concepts[0] || topic} — explanation: ${subjectContent.conceptNotes[2] || 'see concept notes'}.`,
-        `A5. Examples: (1) ${subjectContent.applications.split('.')[0] || 'application 1'} (2) ${subjectContent.applications.split('.')[1] || 'application 2'}.`,
-        `A6. ${concepts[0] || 'Concept 1'} ... relates to ${concepts[1] || 'concept 2'} by ${subjectContent.conceptNotes[0] || 'their shared principles'}.`,
-        `A7. The significance is that ${subjectContent.objectives[0] || 'it forms a core part of the curriculum'}.`,
-        `A8. Applications: ${subjectContent.applications}.`,
-        `A9. ${concepts[0] || 'Concept A'} differs from ${concepts[1] || 'Concept B'} in that ${subjectContent.conceptNotes[0] || 'explanation'}.`,
-        `A10. Solution: Combining ${concepts[0] || 'concept 1'} and ${concepts[1] || 'concept 2'} as explained above, we derive the answer step by step.`
-      ];
+  const worksheetSol = scWorksheetSol || [
+    `A1. ${concepts[0] || 'The concept'} is defined as ${scConceptNotes[0] || 'explained above'} with full explanation.`,
+    `A2. The principle states that ${firstExpl}...`,
+    `A3. True — Reason: ${concepts[0] || topic} is indeed a fundamental concept covered in this chapter.`,
+    `A4. (b) ${concepts[2] || concepts[0] || topic} — explanation: ${scConceptNotes[2] || 'see concept notes'}.`,
+    `A5. Examples: (1) ${appParts[0] || 'application 1'} (2) ${appParts[1] || 'application 2'}.`,
+    `A6. ${concepts[0] || 'Concept 1'} ... relates to ${concepts[1] || 'concept 2'} by ${scConceptNotes[0] || 'their shared principles'}.`,
+    `A7. The significance is that ${scObjectives[0] || 'it forms a core part of the curriculum'}.`,
+    `A8. Applications: ${scApplications}.`,
+    `A9. ${concepts[0] || 'Concept A'} differs from ${concepts[1] || 'Concept B'} in that ${scConceptNotes[0] || 'explanation'}.`,
+    `A10. Solution: Combining ${concepts[0] || 'concept 1'} and ${concepts[1] || 'concept 2'} as explained above, we derive the answer step by step.`
+  ];
 
   // Build quiz (5 MCQs) — clean, topic-specific
-  const quiz = subjectContent.quizQuestions.length > 0
-    ? subjectContent.quizQuestions
-    : buildDefaultQuiz(concepts, topic, subjTitle, subjectContent);
+  const quiz = scQuizQ || buildDefaultQuiz(concepts, topic, subjTitle, subjectContent);
 
   // Build test
   const test = `**Chapter Test: ${subjTitle}**\n\nTime: 40 minutes | Max Marks: 40\n\n` +
     `Section A (10 marks): MCQs and short definitions on ${concepts.slice(0, 3).join(', ')}.\n` +
-    `Section B (15 marks): Numerical/analytical problems and explanations based on ${subjectContent.explanation.split('.')[0] || 'the key concepts'}.\n` +
+    `Section B (15 marks): Numerical/analytical problems and explanations based on ${firstExpl}.\n` +
     `Section C (15 marks): Long answer and application questions covering the full topic ${topic}.`;
 
   return {
