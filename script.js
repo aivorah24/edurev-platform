@@ -664,12 +664,12 @@ function initScrollAnimation() {
 
         subjects.forEach(s => {
             const subj = ACTIVITY[board][s];
-            if (!subj || !subj.topics || subj.topics.length === 0) return;
+            if (!subj || !subj.tp || subj.tp.length === 0) return;
 
             html += `<div class="activity-class-card" data-activity-subject="${s}">
-                <span class="class-num">Class ${subj.class}</span>
-                <span class="class-name">${subj.title}</span>
-                <div class="class-topic-count">${subj.topics.length} topics</div>
+                <span class="class-num">Class ${subj.cl}</span>
+                <span class="class-name">${subj.ti}</span>
+                <div class="class-topic-count">${subj.tp.length} topics</div>
             </div>`;
         });
 
@@ -694,14 +694,14 @@ function initScrollAnimation() {
 
         let html = `<div style="grid-column: 1/-1; margin-bottom: 16px;">
             <button class="btn-back" onclick="backToClasses('${board}')">← Back to Classes</button>
-            <h3 style="margin: 0 0 4px; color: var(--text);">${subj.title} — Class ${subj.class} (${boardLabels[board]})</h3>
-            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">${subj.topics.length} topics available</p>
+            <h3 style="margin: 0 0 4px; color: var(--text);">${subj.ti} — Class ${subj.cl} (${boardLabels[board]})</h3>
+            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">${subj.tp.length} topics available</p>
         </div>`;
 
-        subj.topics.forEach((topic, idx) => {
+        subj.tp.forEach((topic, idx) => {
             html += `<div class="activity-class-card" data-activity-topic="${idx}">
                 <span class="class-num" style="font-size: 1.2rem;">${idx + 1}</span>
-                <span class="class-name" style="display: block; font-size: 0.82rem; margin-top: 6px; line-height: 1.3;">${topic.topic}</span>
+                <span class="class-name" style="display: block; font-size: 0.82rem; margin-top: 6px; line-height: 1.3;">${topic.t}</span>
             </div>`;
         });
 
@@ -733,37 +733,37 @@ function initScrollAnimation() {
         const viewer = document.getElementById('activityTopicViewer');
         viewer.style.display = 'block';
 
-        document.getElementById('activityTopicTitle').textContent = lesson.topic;
-        document.getElementById('activityTopicChapter').textContent = `Chapter: ${lesson.chapter} | Class ${lesson.class} | ${boardLabels[board]}`;
+        document.getElementById('activityTopicTitle').textContent = lesson.t;
+        document.getElementById('activityTopicChapter').textContent = `Chapter: ${lesson.c} | Class ${lesson.cl} | ${boardLabels[board]}`;
 
         // Build lesson HTML
         let html = '';
 
         // Concept box
-        html += `<div class="activity-concept-box"><strong>💡 Concept:</strong> ${lesson.concept}</div>`;
+        html += `<div class="activity-concept-box"><strong>💡 Concept:</strong> ${lesson.co}</div>`;
 
         // Examples
-        if (lesson.examples && lesson.examples.length > 0) {
+        if (lesson.e && lesson.e.length > 0) {
             html += `<div class="activity-examples-section">
                 <h4 class="activity-section-title">📝 Worked Examples</h4>`;
-            lesson.examples.forEach((ex, i) => {
+            lesson.e.forEach((ex, i) => {
                 html += `<div class="activity-example-card">
                     <p class="activity-example-q"><strong>Example ${i + 1}:</strong> ${ex.q}</p>
                     <ul class="activity-example-steps">
                         ${ex.steps.map(s => `<li>${s}</li>`).join('')}
                     </ul>
-                    ${ex.ans ? `<div class="activity-example-ans">Answer: ${ex.ans}</div>` : ''}
+                    ${ex.a ? `<div class="activity-example-ans">Answer: ${ex.a}</div>` : ''}
                 </div>`;
             });
             html += `</div>`;
         }
 
         // Practice
-        if (lesson.practice && lesson.practice.length > 0) {
+        if (lesson.p && lesson.p.length > 0) {
             html += `<div class="activity-practice-section">
                 <h4 class="activity-section-title">✍️ Practice Questions</h4>`;
-            lesson.practice.forEach((p, i) => {
-                const typeLabel = p.type === 'open' ? 'Open-ended' : p.type;
+            lesson.p.forEach((p, i) => {
+                const typeLabel = p.t === 'open' ? 'Open-ended' : p.t;
                 html += `<div class="activity-practice-card">
                     <span class="practice-type">${typeLabel}</span>
                     ${p.q}
