@@ -629,16 +629,16 @@ function initScrollAnimation() {
         if (!container) return;
 
         // Group by type: show Math first, then English
-        const mathSubs = subjects.filter(s => boardData[s].type === 'math');
-        const engSubs = subjects.filter(s => boardData[s].type === 'english');
+        const mathSubs = subjects.filter(s => boardData[s].ty === 'math');
+        const engSubs = subjects.filter(s => boardData[s].ty === 'english');
         const ordered = [...mathSubs, ...engSubs];
 
         container.innerHTML = ordered.map(s => {
             const subj = boardData[s];
-            const badge = subj.type === 'math' ? 'badge-math' : 'badge-english';
-            const typeLabel = subj.type === 'math' ? 'MATH' : 'ENG';
+            const badge = subj.ty === 'math' ? 'badge-math' : 'badge-english';
+            const typeLabel = subj.ty === 'math' ? 'MATH' : 'ENG';
             return `<button class="activity-subject-tab" data-activity-subject="${s}">
-                <span class="subject-type-badge ${badge}">${typeLabel}</span>${subj.title}
+                <span class="subject-type-badge ${badge}">${typeLabel}</span>${subj.ic} ${subj.ti}
             </button>`;
         }).join('');
 
