@@ -575,3 +575,223 @@ function initScrollAnimation() {
         observer.observe(el);
     });
 }
+
+
+// ===== Activity Section Rendering =====
+(function() {
+    if (typeof ACTIVITY === 'undefined') {
+        console.warn('Activity data not loaded');
+        return;
+    }
+
+    let currentBoard = 'cbse';
+    let currentSubject = null;
+
+    // Board labels
+    const boardLabels = { cbse: 'CBSE', icse: 'ICSE', ib: 'IB', olympiad: 'Olympiad' };
+
+    // Initialize Activity section
+    function initActivity() {
+        renderBoardTabs();
+        renderSubjectTabs(currentBoard);
+        renderClassGrid(currentBoard, currentSubject);
+
+        // Board tab clicks
+        document.querySelectorAll('.activity-board-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.activity-board-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentBoard = this.dataset.activityBoard;
+                currentSubject = null;
+                renderSubjectTabs(currentBoard);
+                renderClassGrid(currentBoard, currentSubject);
+                closeActivityTopic();
+            });
+        });
+    }
+
+    // Render board tabs
+    function renderBoardTabs() {
+        const boards = ACTIVITY_STATS.boards || Object.keys(ACTIVITY);
+        const container = document.querySelector('.activity-board-tabs');
+        if (!container) return;
+        container.innerHTML = boards.map(b =>
+            `<button class="activity-board-tab ${b === currentBoard ? 'active' : ''}" data-activity-board="${b}">${boardLabels[b] || b}</button>`
+        ).join('');
+    }
+
+    // Render subject tabs for a board
+    function renderSubjectTabs(board) {
+        const boardData = ACTIVITY[board];
+        if (!boardData) return;
+        const subjects = Object.keys(boardData);
+        const container = document.getElementById('activitySubjectTabs');
+        if (!container) return;
+
+        // Group by type: show Math first, then English
+        const mathSubs = subjects.filter(s => boardData[s].type === 'math');
+        const engSubs = subjects.filter(s => boardData[s].type === 'english');
+        const ordered = [...mathSubs, ...engSubs];
+
+        container.innerHTML = ordered.map(s => {
+            const subj = boardData[s];
+            const badge = subj.type === 'math' ? 'badge-math' : 'badge-english';
+            const typeLabel = subj.type === 'math' ? 'MATH' : 'ENG';
+            return `<button class="activity-subject-tab" data-activity-subject="${s}">
+                <span class="subject-type-badge ${badge}">${typeLabel}</span>${subj.title}
+            </button>`;
+        }).join('');
+
+        // Subject tab clicks
+        container.querySelectorAll('.activity-subject-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                container.querySelectorAll('.activity-subject-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentSubject = this.dataset.activitySubject;
+                renderClassGrid(board, currentSubject);
+                closeActivityTopic();
+            });
+        });
+    }
+
+    // Render class grid for a board + subject
+    function renderClassGrid(board, subject) {
+        const container = document.getElementById('activityClassGrid');
+        if (!container) return;
+
+        let subjects = subject ? [subject] : Object.keys(ACTIVITY[board] || {});
+        let html = '';
+
+        subjects.forEach(s => {
+            const subj = ACTIVITY[board][s];
+            if (!subj || !subj.topics || subj.topics.length === 0) return;
+
+            html += `<div class="activity-class-card" data-activity-subject="${s}">
+                <span class="class-num">Class ${subj.class}</span>
+                <span class="class-name">${subj.title}</span>
+                <div class="class-topic-count">${subj.topics.length} topics</div>
+            </div>`;
+        });
+
+        container.innerHTML = html || '<p style="text-align:center;color:var(--text-light);padding:20px;">Select a subject to view classes</p>';
+
+        // Class card clicks
+        container.querySelectorAll('.activity-class-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const s = this.dataset.activitySubject;
+                renderTopicList(board, s);
+            });
+        });
+    }
+
+    // Render topic list for a subject
+    function renderTopicList(board, subjectKey) {
+        const subj = ACTIVITY[board][subjectKey];
+        if (!subj) return;
+
+        const container = document.getElementById('activityClassGrid');
+        if (!container) return;
+
+        let html = `<div style="grid-column: 1/-1; margin-bottom: 16px;">
+            <button class="btn-back" onclick="backToClasses('${board}')">← Back to Classes</button>
+            <h3 style="margin: 0 0 4px; color: var(--text);">${subj.title} — Class ${subj.class} (${boardLabels[board]})</h3>
+            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">${subj.topics.length} topics available</p>
+        </div>`;
+
+        subj.topics.forEach((topic, idx) => {
+            html += `<div class="activity-class-card" data-activity-topic="${idx}">
+                <span class="class-num" style="font-size: 1.2rem;">${idx + 1}</span>
+                <span class="class-name" style="display: block; font-size: 0.82rem; margin-top: 6px; line-height: 1.3;">${topic.topic}</span>
+            </div>`;
+        });
+
+        container.innerHTML = html;
+
+        // Topic card clicks
+        container.querySelectorAll('[data-activity-topic]').forEach(card => {
+            card.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.activityTopic);
+                openActivityTopic(board, subjectKey, idx);
+            });
+        });
+    }
+
+    // Make backToClasses available globally
+    window.backToClasses = function(board) {
+        renderClassGrid(board, currentSubject);
+        closeActivityTopic();
+    };
+
+    // Open a topic lesson
+    function openActivityTopic(board, subjectKey, topicIndex) {
+        const lesson = getActivityForTopic(board, subjectKey, topicIndex);
+        if (!lesson) return;
+
+        document.getElementById('activityClassGrid').style.display = 'none';
+        document.getElementById('activitySubjectTabs').style.display = 'none';
+
+        const viewer = document.getElementById('activityTopicViewer');
+        viewer.style.display = 'block';
+
+        document.getElementById('activityTopicTitle').textContent = lesson.topic;
+        document.getElementById('activityTopicChapter').textContent = `Chapter: ${lesson.chapter} | Class ${lesson.class} | ${boardLabels[board]}`;
+
+        // Build lesson HTML
+        let html = '';
+
+        // Concept box
+        html += `<div class="activity-concept-box"><strong>💡 Concept:</strong> ${lesson.concept}</div>`;
+
+        // Examples
+        if (lesson.examples && lesson.examples.length > 0) {
+            html += `<div class="activity-examples-section">
+                <h4 class="activity-section-title">📝 Worked Examples</h4>`;
+            lesson.examples.forEach((ex, i) => {
+                html += `<div class="activity-example-card">
+                    <p class="activity-example-q"><strong>Example ${i + 1}:</strong> ${ex.q}</p>
+                    <ul class="activity-example-steps">
+                        ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                    ${ex.ans ? `<div class="activity-example-ans">Answer: ${ex.ans}</div>` : ''}
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        // Practice
+        if (lesson.practice && lesson.practice.length > 0) {
+            html += `<div class="activity-practice-section">
+                <h4 class="activity-section-title">✍️ Practice Questions</h4>`;
+            lesson.practice.forEach((p, i) => {
+                const typeLabel = p.type === 'open' ? 'Open-ended' : p.type;
+                html += `<div class="activity-practice-card">
+                    <span class="practice-type">${typeLabel}</span>
+                    ${p.q}
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        document.getElementById('activityTopicBody').innerHTML = html;
+
+        // Scroll to viewer
+        viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Close topic viewer
+    window.closeActivityTopic = function() {
+        document.getElementById('activityTopicViewer').style.display = 'none';
+        document.getElementById('activityClassGrid').style.display = 'grid';
+        if (currentSubject) {
+            document.getElementById('activitySubjectTabs').style.display = 'flex';
+        }
+        document.getElementById('activityTopicBody').innerHTML = '';
+    };
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initActivity);
+    } else {
+        initActivity();
+    }
+})();

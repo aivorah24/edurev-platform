@@ -406,6 +406,44 @@
         </div>
     </section>
 
+    <!-- Activity Section -->
+    <section id="activity" class="section activity-section">
+        <div class="container">
+            <h2 class="section-title">Activity — Learn with Examples</h2>
+            <p class="section-subtitle">Topic-wise lessons with concept explanations, worked examples, and practice questions for Math & English</p>
+
+            <!-- Activity Board Tabs -->
+            <div class="activity-board-tabs">
+                <button class="activity-board-tab active" data-activity-board="cbse">CBSE</button>
+                <button class="activity-board-tab" data-activity-board="icse">ICSE</button>
+                <button class="activity-board-tab" data-activity-board="ib">IB</button>
+                <button class="activity-board-tab" data-activity-board="olympiad">Olympiad</button>
+            </div>
+
+            <!-- Activity Subject Tabs -->
+            <div class="activity-subject-tabs" id="activitySubjectTabs">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Activity Class Grid -->
+            <div class="activity-class-grid" id="activityClassGrid">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Activity Topic Viewer -->
+            <div class="activity-topic-viewer" id="activityTopicViewer" style="display:none;">
+                <div class="activity-topic-header">
+                    <button class="btn-back" onclick="closeActivityTopic()">← Back to Topics</button>
+                    <h3 id="activityTopicTitle"></h3>
+                    <p id="activityTopicChapter" class="activity-chapter-label"></p>
+                </div>
+                <div class="activity-topic-body" id="activityTopicBody">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -591,6 +629,7 @@
     <script src="textbook-pdfs.js"></script>
     <script src="resources.js"></script>
     <script src="skills-map.js"></script>
+    <script src="activity.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
