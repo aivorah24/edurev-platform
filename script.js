@@ -64,6 +64,7 @@ function openClassModal(classInfo, board) {
 
     const boardName = board === 'cbse' ? 'CBSE' : board === 'icse' ? 'ICSE' : board === 'olympiad' ? 'Olympiad' : board === 'ib' ? 'IB World School' : 'State Board';
 
+    content.setAttribute('data-board', board); // store board for skill lookups
     content.innerHTML = `
         <div class="class-modal-header">
             <span class="class-big">${classInfo.class}</span>
@@ -92,6 +93,9 @@ function openClassModal(classInfo, board) {
 function showSubjectSyllabus(key) {
     const area = document.getElementById('subjectSyllabusArea');
     const subject = fullSyllabus[key];
+    // Determine board from the modal content's data-board attribute
+    const contentEl = document.getElementById('classModalContent');
+    const board = (contentEl && contentEl.getAttribute('data-board')) || 'cbse';
     if (!area || !subject) {
         if (area) area.innerHTML = '<p style="text-align:center;color:var(--text-light);padding:20px;">Syllabus data coming soon for this subject.</p>';
         return;
@@ -189,7 +193,7 @@ function showSubjectSyllabus(key) {
             resArea.parentElement.querySelectorAll('.topic-resources').forEach(r => { r.style.display = 'none'; });
             tip.parentElement.querySelectorAll('.topic-toggle').forEach(t => { if (t !== thisToggle) t.textContent = '+'; });
 
-            resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr, ti);
+            resArea.innerHTML = generateTopicResourceHTML(key, chapter, ti, topicStr, ti, board);
             resArea.style.display = 'block';
             thisToggle.textContent = '−';
 
@@ -211,12 +215,50 @@ function showSubjectSyllabus(key) {
                     });
                 });
             });
+
+            // Attach skill map handlers (toggle + quiz)
+            attachSkillHandlers(resArea);
+        });
+    });
+}
+
+// ===== Attach Skill Map Event Handlers =====
+function attachSkillHandlers(container) {
+    // Toggle skill quiz visibility
+    container.querySelectorAll('.skill-quiz-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const skillId = btn.getAttribute('data-skill-id');
+            const body = document.getElementById('skill-quiz-' + skillId);
+            if (body) {
+                const isOpen = body.style.display === 'block';
+                body.style.display = isOpen ? 'none' : 'block';
+                btn.textContent = isOpen ? '🧠 Practice Questions' : '🧠 Hide Practice Questions';
+            }
+        });
+    });
+
+    // Skill quiz answer checking
+    container.querySelectorAll('.skill-quiz-q').forEach(qq => {
+        const correctAns = parseInt(qq.getAttribute('data-ans'));
+        qq.querySelectorAll('.skill-quiz-opt').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const chosen = parseInt(opt.getAttribute('data-oi'));
+                qq.querySelectorAll('.skill-quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+                if (chosen === correctAns) {
+                    opt.classList.add('correct');
+                } else {
+                    opt.classList.add('wrong');
+                    qq.querySelector('.skill-quiz-opt[data-oi="' + correctAns + '"]').classList.add('correct');
+                }
+                const ansDiv = qq.querySelector('.skill-quiz-answer');
+                if (ansDiv) ansDiv.style.display = 'block';
+            });
         });
     });
 }
 
 // ===== Generate Topic Resource HTML =====
-function generateTopicResourceHTML(key, chapter, ti, topicStr, topicIndex) {
+function generateTopicResourceHTML(key, chapter, ti, topicStr, topicIndex, board) {
     const resources = generateTopicResources(topicStr, chapter, key, topicIndex);
     const resList = [
         { icon: '📚', title: resources.textbook.title, type: 'text', content: resources.textbook.content, pdfUrl: resources.textbook.pdfUrl || null, cls: 'res-textbook' },
@@ -228,11 +270,80 @@ function generateTopicResourceHTML(key, chapter, ti, topicStr, topicIndex) {
         { icon: '📄', title: resources.test.title, type: 'text', content: resources.test.content, cls: 'res-test' }
     ];
 
+    // Get IXL-style skills for this topic from the skill map
+    const skills = (typeof getSkillsForTopic === 'function') ? getSkillsForTopic(board, key, chapter.no, ti) : [];
+    const skillsHTML = skills.length > 0 ? renderSkillSection(skills, board, key, chapter.no, ti) : '';
+
     return `
         <div class="topic-resources-inner">
+            ${skillsHTML}
             ${resList.map(r => renderResourceSection(r)).join('')}
         </div>
     `;
+}
+
+// ===== Render IXL-Style Skill Section =====
+function renderSkillSection(skills, board, subjectKey, chNo, ti) {
+    if (!skills || !skills.length) return '';
+    let html = `<div class="skill-map-section">
+        <h5 class="res-title">🎯 Skill Map (Adaptive Learning)</h5>
+        <p class="skill-map-intro">Master each skill to unlock the next. Skills are linked to prerequisites for a personalized learning path.</p>`;
+
+    skills.forEach(skill => {
+        const prereqNames = (skill.prerequisites || []).map(pid => {
+            const ps = (typeof getSkillById === 'function') ? getSkillById(pid) : null;
+            return ps ? ps.name : pid;
+        });
+        const learningPath = (typeof getLearningPath === 'function') ? getLearningPath(skill.id) : [];
+        const pathNames = learningPath.map(s => s.name);
+
+        html += `<div class="skill-card" data-skill-id="${skill.id}">
+            <div class="skill-header">
+                <span class="skill-badge">${skill.id}</span>
+                <span class="skill-name">${skill.name}</span>
+            </div>
+            <div class="skill-concepts">
+                <strong>Concepts:</strong> ${skill.concepts.map(c => `<span class="skill-concept-tag">${c}</span>`).join(' ')}
+            </div>
+            ${prereqNames.length ? `<div class="skill-prereq"><strong>Prerequisites:</strong> ${prereqNames.join(' → ')}</div>` : '<div class="skill-prereq skill-prereq-none">✅ No prerequisites — start here!</div>'}
+            ${pathNames.length > 1 ? `<div class="skill-path"><strong>Learning Path:</strong> ${pathNames.join(' → ')}</div>` : ''}
+            <div class="skill-questions">
+                <button class="skill-quiz-toggle" data-skill-id="${skill.id}">🧠 Practice Questions (${(skill.questions?.easy?.length||0)+(skill.questions?.medium?.length||0)+(skill.questions?.hard?.length||0)})</button>
+                <div class="skill-quiz-body" id="skill-quiz-${skill.id}" style="display:none;">
+                    ${renderSkillQuestions(skill)}
+                </div>
+            </div>
+        </div>`;
+    });
+
+    html += `</div>`;
+    return html;
+}
+
+// ===== Render Questions for a Skill (easy/medium/hard) =====
+function renderSkillQuestions(skill) {
+    const q = skill.questions || {};
+    let html = '';
+    ['easy', 'medium', 'hard'].forEach(level => {
+        const items = q[level] || [];
+        if (!items.length) return;
+        const label = level === 'easy' ? '🟢 Easy' : level === 'medium' ? '🟡 Medium' : '🔴 Hard';
+        html += `<div class="skill-level">
+            <h6 class="skill-level-title">${label} (${items.length})</h6>
+            <div class="skill-quiz-list">
+                ${items.map((item, i) => `
+                    <div class="skill-quiz-q" data-ans="${item.ans}">
+                        <p class="skill-quiz-qtext"><strong>${level === 'easy' ? 'E' : level === 'medium' ? 'M' : 'H'}${i + 1}.</strong> ${item.q}</p>
+                        <div class="skill-quiz-opts">
+                            ${item.opts.map((o, oi) => `<button class="skill-quiz-opt" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${o}</button>`).join('')}
+                        </div>
+                        <div class="skill-quiz-answer" style="display:none;">✓ Correct: ${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>`;
+    });
+    return html || '<p>No practice questions available for this skill yet.</p>';
 }
 
 function renderResourceSection(r) {

@@ -1269,3 +1269,169 @@ img { max-width: 100%; }
     to { opacity: 1; transform: translateY(0); }
 }
 .section { animation: fadeInUp 0.5s ease; }
+
+/* ===== IXL-Style Skill Map ===== */
+.syllabus-preview .skill-map-section {
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+    background: linear-gradient(135deg, #fafaff 0%, #f3f0ff 100%);
+    margin-bottom: 14px;
+}
+.syllabus-preview .skill-map-intro {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin: 4px 0 12px;
+}
+.syllabus-preview .skill-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 0 2px 6px rgba(109, 40, 217, 0.08);
+}
+.syllabus-preview .skill-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.syllabus-preview .skill-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.3px;
+}
+.syllabus-preview .skill-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.syllabus-preview .skill-concepts {
+    font-size: 0.82rem;
+    color: var(--text);
+    margin: 6px 0;
+    line-height: 1.5;
+}
+.syllabus-preview .skill-concept-tag {
+    display: inline-block;
+    background: #f3f0ff;
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 2px 3px 2px 0;
+}
+.syllabus-preview .skill-prereq {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin: 6px 0;
+    line-height: 1.5;
+}
+.syllabus-preview .skill-prereq-none {
+    color: #16a34a;
+    font-weight: 600;
+}
+.syllabus-preview .skill-path {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin: 6px 0;
+    line-height: 1.5;
+    background: #f9fafb;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+.syllabus-preview .skill-questions {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+.syllabus-preview .skill-quiz-toggle {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.syllabus-preview .skill-quiz-toggle:hover {
+    background: #5b21b6;
+    transform: translateY(-1px);
+}
+.syllabus-preview .skill-quiz-body {
+    margin-top: 12px;
+    padding: 10px;
+    background: #fafaff;
+    border-radius: 8px;
+}
+.syllabus-preview .skill-level {
+    margin: 10px 0;
+}
+.syllabus-preview .skill-level-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 8px 0 6px;
+    color: var(--text);
+}
+.syllabus-preview .skill-quiz-q {
+    padding: 8px;
+    margin: 6px 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+.syllabus-preview .skill-quiz-qtext {
+    font-size: 0.85rem;
+    margin: 0 0 6px;
+    color: var(--text);
+}
+.syllabus-preview .skill-quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.syllabus-preview .skill-quiz-opt {
+    text-align: left;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+}
+.syllabus-preview .skill-quiz-opt:hover {
+    background: #f3f0ff;
+    border-color: var(--primary);
+}
+.syllabus-preview .skill-quiz-opt.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+}
+.syllabus-preview .skill-quiz-opt.wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+}
+.syllabus-preview .skill-quiz-answer {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #dcfce7;
+    color: #14532d;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
